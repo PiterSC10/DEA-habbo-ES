@@ -11,6 +11,7 @@
   document.getElementById('dea-promo')?.remove();
  }
  function show(){
+  if ((globalThis.DEA_NAVIDAD && !document.documentElement?.hasAttribute('data-dea-christmas-welcome-ready')) || document.getElementById('dea-navidad-welcome')?.open || document.getElementById('dr-stations')?.hidden === false) return;
   if(dismissed||!eligible()||document.getElementById('dea-promo')||document.getElementById('dea-party-overlay')||document.getElementById('dea-cookie-banner'))return;
   const card=document.createElement('aside');
   card.id='dea-promo';
@@ -53,7 +54,9 @@
   if(!eligible()){document.getElementById('dea-promo')?.remove();return;}
   if(!dismissed&&!document.getElementById('dea-party-overlay'))timer=setTimeout(show,250);
  }
+ window.addEventListener('load',sync,{once:true});
  window.addEventListener('hashchange',sync);
+ window.addEventListener('dea:radio-picker-closed',sync);
  window.addEventListener('dea:initial-popup-closed',sync);
  document.addEventListener('dea:consent-change',sync);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});

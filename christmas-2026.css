@@ -165,3 +165,6 @@ html[data-dea-christmas] body {
 }
 
 .navidad-sign img {height:auto}
+
+.navidad-dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+[data-dea-christmas] .navidad-dialog-radio { background: linear-gradient(135deg,#245740,#153529); }

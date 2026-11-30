@@ -53,12 +53,7 @@ const stationLabel = i => number(i) ? number(i) + ' · ' + stations[i][0] : stat
 const logo=i=>'https://www.google.com/s2/favicons?domain='+encodeURIComponent(details[i][2])+'&sz=128';
 const badge=i=>'<span class="dr-logo"><img src="'+logo(i)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.textContent=\'DEA\'"></span>';
 const root=document.createElement('section');root.id='dea-radio';root.setAttribute('aria-label','DEA Radio Station');
-root.innerHTML=`<aside class="dr-invite" aria-label="Disfruta de la radio DEA"><img src="/assets/dea/radio-dj-vip-20261116.png" alt="DJ estilo Habbo con auriculares y mesa de mezclas, señalando hacia el selector" width="1536" height="1024"><div><span>DEA RADIO · AMBIENTE VIP</span><strong>TU RADIO. TU ESTILO.</strong><p>Selecciona tu radio y estilo favorito, dale al play y disfruta mientras navegas por DEA.</p></div></aside>
-<aside class="dr-christmas-invite" aria-label="Especial Navidad de DEA Radio">
- <img src="/assets/navidad/noel.webp" alt="Papá Noel" width="155" height="192" loading="lazy">
- <div><strong>¡Feliz Navidad!</strong><p>Descubre las cuatro emisoras del Especial Navidad.</p></div>
- <button type="button" class="dr-christmas-cta" data-christmas-picker aria-expanded="false" aria-controls="dr-stations">Ver emisoras navideñas <span aria-hidden="true">↓</span></button>
-</aside><div class="dr-dock">
+root.innerHTML=`<aside class="dr-invite" aria-label="Disfruta de la radio DEA"><img src="/assets/dea/radio-dj-vip-20261116.png" alt="DJ estilo Habbo con auriculares y mesa de mezclas, señalando hacia el selector" width="1536" height="1024"><div><span>DEA RADIO · AMBIENTE VIP</span><strong>TU RADIO. TU ESTILO.</strong><p>Selecciona tu radio y estilo favorito, dale al play y disfruta mientras navegas por DEA.</p></div></aside><div class="dr-dock">
 <div class="dr-top"><div class="dr-identity"><span class="dr-mark" data-current-logo>DEA</span><div class="dr-brand"><strong>DEA RADIO STATION</strong><small data-current-name>01 · Colombia Lounge</small></div></div><button type="button" class="dr-play" data-play aria-label="Reproducir emisora">▶</button></div>
 <div class="dr-bottom"><div class="dr-select-wrap"><button type="button" class="dr-picker" data-picker aria-expanded="false" aria-controls="dr-stations">01 · Colombia Lounge <span aria-hidden="true">⌄</span></button><div class="dr-dropdown" id="dr-stations" data-dropdown hidden></div></div><button type="button" class="dr-expand" data-expand aria-label="Abrir las 19 emisoras" title="Ver 19 emisoras">19</button></div>
 </div>
@@ -101,28 +96,26 @@ stations.forEach((station, i) => {
 });
 function paint(){const label=stationLabel(selected);$('[data-current-name]').textContent=label+' · '+details[selected][0];$('[data-current-logo]').innerHTML='<img src="'+logo(selected)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\'DEA\'">';picker.firstChild.textContent=label+' ';$('[data-play]').textContent=playing?'Ⅱ':'▶';$('[data-play]').setAttribute('aria-label',playing?'Pausar emisora':'Reproducir emisora');$$('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.station)===selected)))}
 window.addEventListener('pagehide',stop);
-const christmasPicker = $('[data-christmas-picker]');
-let dropdownTrigger = picker;
-function setDropdown(open, trigger = picker) {
+function setDropdown(open) {
+ const wasOpen = !dropdown.hidden;
  dropdown.hidden = !open;
- for (const trigger of [picker, christmasPicker]) trigger.setAttribute('aria-expanded', String(open));
- if (open) {
-  dropdownTrigger = trigger;
-  dropdown.scrollTop = 0;
- }
+ picker.setAttribute('aria-expanded', String(open));
+ if (open) dropdown.scrollTop = 0;
+ else if (wasOpen) window.dispatchEvent(new Event('dea:radio-picker-closed'));
 }
 function closeDropdown(){setDropdown(false)}
-christmasPicker.addEventListener('click', () => {
- const open = dropdown.hidden;
- setDropdown(open, christmasPicker);
- if (open) dropdown.querySelector('[data-station]')?.focus();
+root.addEventListener('dea:show-christmas-stations', () => {
+ setDropdown(true);
+ const first = dropdown.querySelector('[data-station]');
+ first?.focus({preventScroll:true});
+ (first || picker).scrollIntoView({block:'nearest'});
 });
 function stop(){request++;audio.pause();playing=false;paint()}
 async function play(){const id=++request;const stream=stations[selected][2];if(audio.getAttribute('src')!==stream){audio.src=stream;audio.load()}status.textContent='Conectando con '+stations[selected][0]+'…';try{await audio.play();if(id!==request)return;playing=true;status.textContent='Escuchando '+stations[selected][0]}catch(e){if(id!==request)return;playing=false;status.textContent='La señal no está disponible. Prueba otra emisora.'}paint()}
 function choose(i){if(!Number.isInteger(i)||i<0||i>=stations.length)return;stop();selected=i;audio.removeAttribute('src');audio.load();closeDropdown();paint();status.textContent='Seleccionada '+stations[i][0];void play()}
 root.addEventListener('click',e=>{const station=e.target.closest('[data-station]');if(station){choose(Number(station.dataset.station));if(!overlay.hidden)overlay.hidden=true;return}if(e.target.closest('[data-play]')){playing?stop():void play();return}if(e.target.closest('[data-picker]')){setDropdown(dropdown.hidden);return}if(e.target.closest('[data-expand]')){closeDropdown();focusBefore=document.activeElement;overlay.hidden=false;$('[data-close]').focus();return}if(e.target.closest('[data-close]')||e.target===overlay){overlay.hidden=true;focusBefore?.focus?.()}});
 document.addEventListener('click',e=>{if(!root.contains(e.target))closeDropdown()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden){overlay.hidden=true;focusBefore?.focus?.()}else if(!dropdown.hidden && dropdown.contains(document.activeElement)){dropdownTrigger.focus()}closeDropdown()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden){overlay.hidden=true;focusBefore?.focus?.()}else if(!dropdown.hidden && dropdown.contains(document.activeElement)){picker.focus()}closeDropdown()}});
 
 audio.addEventListener('playing',()=>{playing=true;status.textContent='Escuchando '+stations[selected][0];paint()});audio.addEventListener('pause',()=>{playing=false;paint()});audio.addEventListener('error',()=>{playing=false;status.textContent='Señal no disponible. Prueba otra emisora.';paint()});paint();
 

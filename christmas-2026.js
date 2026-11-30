@@ -105,25 +105,61 @@ function time(now,today) {
   countdown.digits.forEach((item,i)=>{ item.firstChild.textContent = String(values[i]).padStart(2,'0'); });
 }
 
+function welcomeReady() {
+  if (root.hasAttribute('data-dea-christmas-welcome-ready')) return;
+  root.setAttribute('data-dea-christmas-welcome-ready','');
+  window.dispatchEvent(new Event('dea:initial-popup-closed'));
+}
+
 function invite(today) {
-  if (popupShown || today > config.inaugurationUntil || performance.now() < 700) return;
+  if (popupShown || today > config.inaugurationUntil) {
+    welcomeReady();
+    return;
+  }
+  try {
+    if (localStorage.getItem('dea-navidad-v3-bienvenida-radio')) {
+      welcomeReady();
+      return;
+    }
+  } catch {}
+  if (document.getElementById('dea-cookie-banner')) return;
   const modalOpen = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')]
     .some(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
   if (modalOpen) return;
-  try { if (localStorage.getItem('dea-navidad-v3-inauguracion')) return; } catch {}
   popupShown = true;
   popup = make('dialog','navidad-dialog');
+  popup.id = 'dea-navidad-welcome';
   popup.setAttribute('aria-labelledby','navidad-dialog-title');
-  const heading = make('h2','','¡La Navidad ha llegado a DEA!');
+  const heading = make('h2','','DEA os desea Feliz Navidad');
   heading.id = 'navidad-dialog-title';
   const close = make('button','navidad-button','Continuar');
   close.type = 'button';
   close.onclick = () => popup.close();
-  popup.append(art('noel'),heading,make('p','',motto),close);
-  popup.addEventListener('close',()=>popup.remove(),{once:true});
+  const actions = make('div','navidad-dialog-actions');
+  const radio = document.getElementById('dea-radio');
+  let openStations = false;
+  popup.append(art('noel'),heading);
+  if (radio) {
+    popup.append(make('p','','Especial Navidad · Cuatro emisoras de DEA Radio Station'));
+    const listen = make('button','navidad-button navidad-dialog-radio','Ver emisoras navideñas');
+    listen.type = 'button';
+    listen.onclick = () => {
+      openStations = true;
+      popup.close();
+    };
+    actions.append(listen);
+  }
+  actions.append(close);
+  popup.append(actions);
+  popup.addEventListener('close',event=>{
+    event.currentTarget.remove();
+    if (openStations) radio.dispatchEvent(new Event('dea:show-christmas-stations'));
+    window.dispatchEvent(new Event('dea:initial-popup-closed'));
+  },{once:true});
   document.body.append(popup);
   popup.showModal();
-  try { localStorage.setItem('dea-navidad-v3-inauguracion','1'); } catch {}
+  welcomeReady();
+  try { localStorage.setItem('dea-navidad-v3-bienvenida-radio','1'); } catch {}
 }
 
 function update() {
@@ -141,6 +177,7 @@ function update() {
   toggle.setAttribute('aria-pressed',String(on));
   root.toggleAttribute('data-dea-christmas',on);
   if (!on) {
+    welcomeReady();
     scene?.remove();
     scene = null;
     title?.remove();
@@ -168,6 +205,7 @@ toggle.onclick = () => {
 };
 countdown = clock();
 greeting = make('aside','navidad-date',' ');
+document.addEventListener('dea:consent-change',update);
 window.addEventListener('storage',event=>{
   if (event.key === key || event.key === null) {
     preference = read() !== 'off';

@@ -26,6 +26,7 @@ let wasOn = false;
 let greeting, scene, countdown;
 let title, description;
 let lastDay;
+let radioButton;
 let radio;
 let popup;
 let popupShown = false;
@@ -104,7 +105,9 @@ function time(now,today) {
 
 function invite(today) {
   if (popupShown || today > config.inaugurationUntil) return;
-  if (document.querySelector('[aria-modal="true"]:not([hidden]), dialog[open]')) return;
+  const modalOpen = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')]
+    .some(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+  if (modalOpen) return;
   try { if (localStorage.getItem('dea-navidad-v3-inauguracion')) return; } catch {}
   popupShown = true;
   popup = make('dialog','navidad-dialog');
@@ -141,6 +144,7 @@ function update() {
     scene = null;
     title?.remove();
     description?.remove();
+    radioButton?.remove();
     greeting?.remove();
     countdown?.el.remove();
     popup?.remove();
@@ -159,6 +163,7 @@ function update() {
     }
     const host = landing || directory || document.querySelector('main') || footer || document.body;
     if (countdown.el.parentNode !== host) host.prepend(countdown.el,greeting);
+    if (!radioButton.isConnected) countdown.el.append(radioButton);
     time(now,today);
     radio.mount(footer || document.body);
     if (!wasOn) radio.setActive(true);
@@ -175,6 +180,9 @@ radio = createRadio(config.stations);
 radio.setActive(false);
 document.querySelector('.navidad-radio').hidden = true;
 countdown = clock();
+radioButton = make('button','navidad-radio-shortcut','Navidad FM');
+radioButton.type = 'button';
+radioButton.onclick = () => radio.show();
 greeting = make('aside','navidad-date',' ');
 document.addEventListener('click',event=>{
   if (wasOn && event.target.closest('.dea-premium-primary[href="#/publico"]')) void radio.attempt();

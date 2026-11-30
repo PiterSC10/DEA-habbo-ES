@@ -179,3 +179,8 @@ html[data-dea-christmas] body {
 .navidad-sleigh::after {content:'';position:absolute;inset:auto 70% 12% -25%;height:4px;background:linear-gradient(90deg,transparent,#ffda74);box-shadow:0 0 8px #ffc756;border-radius:50%}
 @keyframes navidad-spin {to{transform:rotate(360deg)}}
 [data-navidad-hidden] .navidad-wheel {animation-play-state:paused}
+[data-dea-christmas] #dea-radio .dr-invite {display:none}
+[data-dea-christmas] #dea-radio :is(.dr-dock,.dr-panel) {background:var(--x-red);border-color:#d6aa59}
+[data-dea-christmas] #dea-radio :is(.dr-picker,.dr-expand) {background:var(--x-green);color:#fff2cf;border-color:#bc8e4c}
+.navidad-radio-shortcut {font:inherit;font-weight:800;font-size:.74rem;cursor:pointer;background:var(--x-green);color:#fff0c4;border:1px solid #d5ad61;border-radius:8px;min-height:44px;padding:4px 8px}
+.navidad-radio-shortcut:focus-visible {outline:3px solid #fff2b6;outline-offset:2px}

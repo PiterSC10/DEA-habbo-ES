@@ -4,9 +4,11 @@
   "start": "2026-11-30",
   "end": "2027-01-06",
   "timeZone": "Europe/Madrid",
-  "snow": 48,
-  "animations": true,
-  "title": "DEA · FELIZ NAVIDAD 2026",
-  "subtitle": "La magia de la Navidad llega a nuestra agencia.",
-  "greeting": "¡Felices fiestas de parte de todo el equipo DEA!"
+  "inaugurationUntil": "2026-12-10",
+  "stations": [
+    {"name":"Christmas FM","website":"https://play.christmasfm.com/"},
+    {"name":"Christmas FM Classics","website":"https://play.christmasfm.com/classics/"},
+    {"name":"Radio Santa Claus","website":"https://www.radiosantaclaus.com/live"},
+    {"name":"Radio Christmas","website":"https://radiochristmas.co.uk/radio/how-to-listen/"}
+  ]
 }

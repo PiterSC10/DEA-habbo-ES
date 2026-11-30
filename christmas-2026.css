@@ -184,3 +184,8 @@ html[data-dea-christmas] body {
 [data-dea-christmas] #dea-radio :is(.dr-picker,.dr-expand) {background:var(--x-green);color:#fff2cf;border-color:#bc8e4c}
 .navidad-radio-shortcut {font:inherit;font-weight:800;font-size:.74rem;cursor:pointer;background:var(--x-green);color:#fff0c4;border:1px solid #d5ad61;border-radius:8px;min-height:44px;padding:4px 8px}
 .navidad-radio-shortcut:focus-visible {outline:3px solid #fff2b6;outline-offset:2px}
+[data-dea-christmas] #dea-promo .dea-promo-panel {background:var(--x-red);border-color:#f0ca78}
+[data-dea-christmas] #dea-promo .dea-promo-panel::before {
+  content:'';position:absolute;inset:0 0 auto;z-index:3;height:19px;pointer-events:none;
+  background:var(--x-snow) center top / 130px 30px repeat-x;
+}

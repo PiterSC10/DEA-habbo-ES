@@ -104,7 +104,7 @@ function time(now,today) {
 }
 
 function invite(today) {
-  if (popupShown || today > config.inaugurationUntil) return;
+  if (popupShown || today > config.inaugurationUntil || performance.now() < 700) return;
   const modalOpen = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')]
     .some(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
   if (modalOpen) return;

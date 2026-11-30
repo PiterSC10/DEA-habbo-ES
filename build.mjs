@@ -85,6 +85,6 @@ if(!maintenance.enabled){
  const config=JSON.parse(await readFile('christmas-2026.json','utf8'));
  const source=await readFile('christmas-2026.js','utf8');
  await writeFile(join('dist','christmas-2026.js'),source.replace('const c='+JSON.stringify({"enabled":true,"force":false,"start":"2026-12-01","end":"2027-01-06","timeZone":"Europe/Madrid","snow":36,"animations":true,"title":"DEA CHRISTMAS EDITION 2026","subtitle":"La magia de la Navidad llega a nuestra agencia.","greeting":"¡Felices fiestas de parte de todo el equipo DEA!"}),'const c='+JSON.stringify(config)));
- for(const name of ['christmas-2026.css','christmas-tree.svg','christmas-sleigh.svg'])await copyFile(name,join('dist',name));
- for(const file of ['index.html',...seoDirs.map(dir=>join(dir,'index.html'))]){const path=join('dist',file);const html=await readFile(path,'utf8');await writeFile(path,html.replace('</head>','<link rel="stylesheet" href="/christmas-2026.css"><script src="/christmas-2026.js" defer></script></head>'));}
+ for(const name of ['christmas-2026.css','christmas-tree.svg','christmas-sleigh.svg','christmas-village.svg','christmas-trim.svg'])await copyFile(name,join('dist',name));
+ for(const file of ['index.html',...seoDirs.map(dir=>join(dir,'index.html'))]){const path=join('dist',file);const html=await readFile(path,'utf8');await writeFile(path,html.replace('</head>','<link rel="stylesheet" href="/christmas-2026.css?v=2"><script src="/christmas-2026.js?v=2" defer></script></head>'));}
 }

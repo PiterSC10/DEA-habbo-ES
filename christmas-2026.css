@@ -2,7 +2,7 @@
   border:1px solid #d5ad61; border-radius:.9rem; padding:.65rem .95rem; min-height:44px;
   color:#fff1c8; background:linear-gradient(#1b593c,#071e17); cursor:pointer; font:inherit; font-weight:800;
 }
-.navidad-toggle:focus-visible, .navidad-radio :focus-visible, .navidad-button:focus-visible {
+.navidad-toggle:focus-visible, .navidad-button:focus-visible {
   outline:3px solid #fff2b6; outline-offset:3px;
 }
 [data-dea-christmas] {
@@ -121,38 +121,14 @@ html[data-dea-christmas] body {
 .navidad-dialog img {max-width:118px;height:auto}
 .navidad-dialog h2 {font:700 clamp(22px,6vw,34px)/1.1 Georgia,serif;color:#ffde8c}
 .navidad-button {padding:8px 14px;min-height:44px;font:inherit;font-weight:800;cursor:pointer}
-.navidad-music-link {display:block;margin:10px auto}
-.navidad-radio {
-  width:min(380px,100%); margin:12px auto; padding:10px 14px; color:#fff2cb;
-  background:var(--x-red); border:2px solid #d7a654; border-radius:13px; box-shadow:0 5px 15px #0008;
-}
-.navidad-radio summary {cursor:pointer;font-weight:900;min-height:32px}
-.navidad-radio :is(select,button) {font:inherit;min-height:44px;color:#fff1d1;background:#142e23;border:1px solid #d7a654;border-radius:8px;padding:5px 9px}
-.navidad-radio :is(a,small) {display:block;color:#ffdf8a;margin-top:8px}
-.navidad-radio-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.navidad-radio select {max-width:100%}
-.navidad-eq {display:inline-flex;gap:2px;align-items:end;height:14px;margin-left:10px}
-.navidad-eq i {background:#ffcd75;width:3px;height:100%;transform:scaleY(.28);transform-origin:bottom}
-.navidad-radio[data-playing] i {animation:navidad-eq .58s infinite alternate}
-.navidad-radio i:nth-child(even) {animation-delay:-.21s}
-.navidad-effects {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
-.navidad-flake {position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;box-shadow:0 0 4px #c6e7ff;opacity:var(--alpha);animation:navidad-fall var(--time) var(--delay) linear infinite}
-.navidad-fly {position:absolute;top:10px;left:0;width:min(34vw,470px);transform:translateX(-110%);animation:navidad-cross 60s linear infinite}
-.navidad-fly img {display:block;width:100%;height:auto}
-.navidad-train {animation-delay:30s;top:30px}
-.navidad-steam {position:absolute;top:26%;right:19%;width:7px;height:7px;border-radius:50%;background:#e5edfe;filter:blur(3px);animation:navidad-steam 1.8s infinite}
-.navidad-steam:nth-child(3) {animation-delay:-.6s}
-.navidad-steam:nth-child(4) {animation-delay:-1.2s}
-@keyframes navidad-steam {to{transform:translate(-28px,-24px) scale(3);opacity:0}}
-@keyframes navidad-eq {to{transform:scaleY(1)}}
 @keyframes navidad-burst {0%,30%,100%{opacity:0}10%{opacity:1}30%{transform:rotate(var(--a)) translateX(55px);opacity:0}}
 @keyframes navidad-gift {from{opacity:0;transform:translateY(12px) scale(.5)}to{opacity:1;transform:none}}
 @keyframes navidad-fall {to{transform:translate(var(--drift),103vh)}}
 @keyframes navidad-cross {0%{transform:translateX(-110%)}24%,100%{transform:translateX(calc(100vw + 10px))}}
 @keyframes navidad-glow {to{filter:brightness(1.22) saturate(1.13)}}
-[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-eq i,.navidad-fireworks i,.navidad-banner)::before,
-[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-eq i,.navidad-fireworks i) {animation-play-state:paused!important}
-.navidad-clock[hidden],.navidad-date[hidden],.navidad-radio[hidden],.navidad-radio-controls[hidden],.navidad-toggle[hidden] {display:none!important}
+[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-fireworks i,.navidad-banner)::before,
+[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-fireworks i) {animation-play-state:paused!important}
+.navidad-clock[hidden],.navidad-date[hidden],.navidad-toggle[hidden] {display:none!important}
 @media(max-width:680px) {
   [data-dea-christmas] {--x-header:url('/assets/navidad/cabecera-movil.webp');--x-scene:url('/assets/navidad/paisaje-movil.webp')}
   html[data-dea-christmas] body {background-attachment:scroll;background-size:100% auto}
@@ -171,7 +147,7 @@ html[data-dea-christmas] body {
 }
 @media(prefers-reduced-motion:reduce) {
   .navidad-effects,.navidad-fireworks {display:none}
-  .navidad-banner::before,.navidad-tree,.navidad-lantern,.navidad-radio .navidad-eq i {animation:none!important}
+  .navidad-banner::before,.navidad-tree,.navidad-lantern {animation:none!important}
   [data-dea-christmas] :is(.dea-premium-primary,.dea-premium-card)::after {animation:none!important}
 }
 .navidad-bow {position:absolute;width:clamp(28px,5vw,55px);right:6%;top:-12px}
@@ -182,8 +158,6 @@ html[data-dea-christmas] body {
 [data-dea-christmas] #dea-radio .dr-invite {display:none}
 [data-dea-christmas] #dea-radio :is(.dr-dock,.dr-panel) {background:var(--x-red);border-color:#d6aa59}
 [data-dea-christmas] #dea-radio :is(.dr-picker,.dr-expand) {background:var(--x-green);color:#fff2cf;border-color:#bc8e4c}
-.navidad-radio-shortcut {font:inherit;font-weight:800;font-size:.74rem;cursor:pointer;background:var(--x-green);color:#fff0c4;border:1px solid #d5ad61;border-radius:8px;min-height:44px;padding:4px 8px}
-.navidad-radio-shortcut:focus-visible {outline:3px solid #fff2b6;outline-offset:2px}
 [data-dea-christmas] #dea-promo .dea-promo-panel {background:var(--x-red);border-color:#f0ca78}
 [data-dea-christmas] #dea-promo .dea-promo-panel::before {
   content:'';position:absolute;inset:0 0 auto;z-index:3;height:19px;pointer-events:none;

@@ -1,4 +1,3 @@
-import {createRadio} from './christmas-radio.js';
 
 const config = globalThis.DEA_NAVIDAD;
 const root = document.documentElement;
@@ -28,12 +27,9 @@ function art(file, cls='') {
 }
 function read() { try { return localStorage.getItem(key); } catch { return null; } }
 let preference = read() !== 'off';
-let wasOn = false;
 let greeting, scene, countdown;
-let title, description;
+let title;
 let lastDay;
-let radioButton;
-let radio;
 let popup;
 let popupShown = false;
 const toggle = make('button','navidad-toggle');
@@ -145,12 +141,9 @@ function update() {
   toggle.setAttribute('aria-pressed',String(on));
   root.toggleAttribute('data-dea-christmas',on);
   if (!on) {
-    if (wasOn) radio.setActive(false);
     scene?.remove();
     scene = null;
     title?.remove();
-    description?.remove();
-    radioButton?.remove();
     greeting?.remove();
     countdown?.el.remove();
     popup?.remove();
@@ -162,37 +155,19 @@ function update() {
       title = banner(Boolean(landing));
       target.prepend(title);
     }
-    if (location.pathname === '/musica/' && !description?.isConnected) {
-      description = make('button','navidad-button navidad-music-link','Abrir DEA NAVIDAD FM');
-      description.onclick = () => radio.show();
-      document.querySelector('main')?.prepend(description);
-    }
     const host = landing || directory || document.querySelector('main') || footer || document.body;
     if (countdown.el.parentNode !== host) host.prepend(countdown.el,greeting);
-    if (!radioButton.isConnected) countdown.el.append(radioButton);
     time(now,today);
-    radio.mount(footer || document.body);
-    if (!wasOn) radio.setActive(true);
     invite(today);
   }
-  wasOn = on;
 }
 toggle.onclick = () => {
   preference = !preference;
   try { localStorage.setItem(key,preference?'on':'off'); } catch {}
   update();
 };
-radio = createRadio(config.stations);
-radio.setActive(false);
-document.querySelector('.navidad-radio').hidden = true;
 countdown = clock();
-radioButton = make('button','navidad-radio-shortcut','Navidad FM');
-radioButton.type = 'button';
-radioButton.onclick = () => radio.show();
 greeting = make('aside','navidad-date',' ');
-document.addEventListener('click',event=>{
-  if (wasOn && event.target.closest('.dea-premium-primary[href="#/publico"]')) void radio.attempt();
-},true);
 window.addEventListener('storage',event=>{
   if (event.key === key || event.key === null) {
     preference = read() !== 'off';

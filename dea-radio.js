@@ -1,8 +1,15 @@
-/* DEA RADIO STATION — one persistent player, 15 stations, direct audio only. */
+/* DEA RADIO STATION — one persistent player, persistent player with a Christmas section. */
 (()=>{'use strict';
 function mountRadio(){
 if(document.getElementById('dea-radio'))return;
+const christmasStations = [
+ ['Christmas FM', 'Éxitos navideños', 'https://christmasfm.cdnstream1.com/2547_128.mp3'],
+ ['Radio Santa Claus', 'Villancicos y pop', 'https://streaming.radiostreamlive.com/radiosantaclaus_devices'],
+ ['Christmas FM Classics', 'Clásicos navideños', 'https://christmasfm.cdnstream1.com/2550_128.mp3'],
+ ['Radio Christmas', 'Abrir reproductor oficial', null, 'https://radiochristmas.co.uk/radio/how-to-listen/']
+];
 const stations=[
+...christmasStations,
 ['Colombia Lounge','Chillout · Relax','https://play10.tikast.com/proxy/collounge?mp=/stream'],
 ['1.FM Chillout','Lounge · Ambient','https://strmreg.1.fm/chilloutlounge_mobile_mp3'],
 ['FieraMix','Bachata · Merengue','https://c11.radioboss.fm:18269/stream'],
@@ -20,6 +27,10 @@ const stations=[
 ['Solo Reggaetón','Reguetón · Música urbana','https://c13.radioboss.fm:18182/stream']
 ];
 const details=[
+['Irlanda','Dublín','christmasfm.com'],
+['Finlandia','Laponia','radiosantaclaus.com'],
+['Irlanda','Dublín','christmasfm.com'],
+['Reino Unido','Amersham','radiochristmas.co.uk'],
 ['Colombia','Colombia','collounge.com'],
 ['Internacional','Global','1.fm'],
 ['Internacional','Global','fieramix.com'],
@@ -36,21 +47,54 @@ const details=[
 ['México','Ciudad de México','exafm.com'],
 ['República Dominicana','Online','fieramix.com']
 ];
+const firstRegular = christmasStations.length;
+const number = i => i < firstRegular ? '' : String(i - firstRegular + 1).padStart(2, '0');
+const stationLabel = i => number(i) ? number(i) + ' · ' + stations[i][0] : stations[i][0];
 const logo=i=>'https://www.google.com/s2/favicons?domain='+encodeURIComponent(details[i][2])+'&sz=128';
 const badge=i=>'<span class="dr-logo"><img src="'+logo(i)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.textContent=\'DEA\'"></span>';
 const root=document.createElement('section');root.id='dea-radio';root.setAttribute('aria-label','DEA Radio Station');
 root.innerHTML=`<aside class="dr-invite" aria-label="Disfruta de la radio DEA"><img src="/assets/dea/radio-dj-vip-20261116.png" alt="DJ estilo Habbo con auriculares y mesa de mezclas, señalando hacia el selector" width="1536" height="1024"><div><span>DEA RADIO · AMBIENTE VIP</span><strong>TU RADIO. TU ESTILO.</strong><p>Selecciona tu radio y estilo favorito, dale al play y disfruta mientras navegas por DEA.</p></div></aside><div class="dr-dock">
 <div class="dr-top"><div class="dr-identity"><span class="dr-mark" data-current-logo>DEA</span><div class="dr-brand"><strong>DEA RADIO STATION</strong><small data-current-name>01 · Colombia Lounge</small></div></div><button type="button" class="dr-play" data-play aria-label="Reproducir emisora">▶</button></div>
-<div class="dr-bottom"><div class="dr-select-wrap"><button type="button" class="dr-picker" data-picker aria-expanded="false" aria-controls="dr-stations">01 · Colombia Lounge <span aria-hidden="true">⌄</span></button><div class="dr-dropdown" id="dr-stations" data-dropdown hidden></div></div><button type="button" class="dr-expand" data-expand aria-label="Abrir las quince emisoras" title="Ver quince emisoras">15</button></div>
+<div class="dr-bottom"><div class="dr-select-wrap"><button type="button" class="dr-picker" data-picker aria-expanded="false" aria-controls="dr-stations">01 · Colombia Lounge <span aria-hidden="true">⌄</span></button><div class="dr-dropdown" id="dr-stations" data-dropdown hidden></div></div><button type="button" class="dr-expand" data-expand aria-label="Abrir las 19 emisoras" title="Ver 19 emisoras">19</button></div>
 </div>
-<div class="dr-overlay" data-overlay hidden><div class="dr-panel" role="dialog" aria-modal="true" aria-label="Quince emisoras de DEA Radio Station"><div class="dr-panel-head"><div><strong>DEA RADIO STATION</strong><small>Elige una de nuestras 15 emisoras</small></div><button type="button" class="dr-close" data-close aria-label="Cerrar">×</button></div><div class="dr-grid" data-grid></div><p class="dr-status" data-status>Selecciona una emisora para escucharla.</p></div></div>`;
+<div class="dr-overlay" data-overlay hidden><div class="dr-panel" role="dialog" aria-modal="true" aria-label="Emisoras de DEA Radio Station"><div class="dr-panel-head"><div><strong>DEA RADIO STATION</strong><small>Elige una de nuestras 19 emisoras</small></div><button type="button" class="dr-close" data-close aria-label="Cerrar">×</button></div><div class="dr-grid" data-grid></div><p class="dr-status" data-status role="status">Selecciona una emisora para escucharla.</p></div></div>`;
 const app=document.getElementById('app');if(app)document.body.insertBefore(root,app);else document.body.appendChild(root);
 const audio=new Audio();audio.preload='none';audio.volume=1;
-let selected=0,playing=false,request=0,focusBefore=null;
+let selected=firstRegular,playing=false,request=0,focusBefore=null;
 const $=q=>root.querySelector(q),$$=q=>root.querySelectorAll(q);
 const picker=$('[data-picker]'),dropdown=$('[data-dropdown]'),overlay=$('[data-overlay]'),status=$('[data-status]');
-stations.forEach((s,i)=>{const label=String(i+1).padStart(2,'0');const btn=document.createElement('button');btn.type='button';btn.className='dr-option';btn.dataset.station=String(i);btn.innerHTML=badge(i)+'<span class="dr-option-text"><strong>'+label+' · '+s[0]+'</strong><small>'+details[i][0]+' · '+s[1]+'</small></span>';dropdown.appendChild(btn);const tile=document.createElement('button');tile.type='button';tile.className='dr-tile';tile.dataset.station=String(i);tile.innerHTML=badge(i)+'<span class="dr-number">DEA '+label+'</span><strong>'+s[0]+'</strong><small>'+details[i][0]+' · '+details[i][1]+'</small><small>'+s[1]+'</small>'; $('[data-grid]').appendChild(tile)});
-function paint(){const label=String(selected+1).padStart(2,'0')+' · '+stations[selected][0];$('[data-current-name]').textContent=label+' · '+details[selected][0];$('[data-current-logo]').innerHTML='<img src="'+logo(selected)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\'DEA\'">';picker.firstChild.textContent=label+' ';$('[data-play]').textContent=playing?'Ⅱ':'▶';$('[data-play]').setAttribute('aria-label',playing?'Pausar emisora':'Reproducir emisora');$$('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.station)===selected)))}
+function addGroup(container, title) {
+ const heading = document.createElement('p');
+ heading.textContent = title;
+ heading.style.cssText = 'grid-column:1/-1;margin:0;padding:8px 10px;color:#ffe29d;font-weight:800';
+ container.append(heading);
+}
+const grid = $('[data-grid]');
+stations.forEach((station, i) => {
+ if (i === 0 || i === firstRegular) {
+  const title = i === 0 ? 'Especial Navidad' : 'Emisoras DEA';
+  for (const container of [dropdown, grid]) addGroup(container, title);
+ }
+ const [name, description, , officialPlayer] = station;
+ const location = details[i];
+ for (const [container, className] of [[dropdown, 'dr-option'], [grid, 'dr-tile']]) {
+  const entry = document.createElement(officialPlayer ? 'a' : 'button');
+  entry.className = className;
+  if (officialPlayer) {
+   entry.href = officialPlayer;
+   entry.target = '_blank';
+   entry.rel = 'noopener noreferrer';
+  } else {
+   entry.type = 'button';
+   entry.dataset.station = String(i);
+  }
+  entry.innerHTML = container === dropdown
+    ? badge(i) + '<span class="dr-option-text"><strong>' + stationLabel(i) + '</strong><small>' + location[0] + ' · ' + description + '</small></span>'
+    : badge(i) + '<span class="dr-number">DEA ' + (number(i) || 'NAVIDAD') + '</span><strong>' + name + '</strong><small>' + location[0] + ' · ' + location[1] + '</small><small>' + description + '</small>';
+  container.append(entry);
+ }
+});
+function paint(){const label=stationLabel(selected);$('[data-current-name]').textContent=label+' · '+details[selected][0];$('[data-current-logo]').innerHTML='<img src="'+logo(selected)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\'DEA\'">';picker.firstChild.textContent=label+' ';$('[data-play]').textContent=playing?'Ⅱ':'▶';$('[data-play]').setAttribute('aria-label',playing?'Pausar emisora':'Reproducir emisora');$$('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.station)===selected)))}
 window.addEventListener('pagehide',stop);
 function closeDropdown(){dropdown.hidden=true;picker.setAttribute('aria-expanded','false')}
 function stop(){request++;audio.pause();playing=false;paint()}

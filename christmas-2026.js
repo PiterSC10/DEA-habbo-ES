@@ -4,6 +4,11 @@ const config = globalThis.DEA_NAVIDAD;
 const root = document.documentElement;
 const key = 'dea-christmas-2026';
 const path = '/assets/navidad/';
+const sizes = {
+  arbol:[175,219], campanas:[113,100], escudo:[160,151], farola:[75,179],
+  lazo:[116,84], muneco:[142,188], noel:[155,192], regalo:[92,89],
+  rueda:[53,53], tren:[1060,353], trineo:[500,151]
+};
 const motto = 'DEA OS DESEA FELIZ NAVIDAD 2026';
 const events = [
   {name:'Navidad', target:'2026-12-25', from:'2026-12-24', through:'2026-12-25', message:'¡Feliz Nochebuena y feliz Navidad de parte de DEA!', effect:'navidad'},
@@ -15,6 +20,7 @@ const midnight = day => Date.parse(day+'T00:00:00+01:00');
 const make = (tag, cls, text='') => Object.assign(document.createElement(tag),{className:cls,textContent:text});
 function art(file, cls='') {
   const img = make('img',cls);
+  [img.width,img.height] = sizes[file];
   img.src = path+file+'.webp';
   img.alt = '';
   img.decoding = 'async';

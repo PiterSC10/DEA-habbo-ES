@@ -68,6 +68,11 @@ await copyFile(join('assets','dea','calculadora-banner.webp'),join('dist','asset
 await cp(join('assets','dea','payroll'),join('dist','assets','dea','payroll'),{recursive:true});
 
 
+for (const width of [768, 1536]) {
+ const asset = join('assets', 'dea', `mantenimiento-navidad-${width}.webp`);
+ await copyFile(asset, join('dist', asset));
+}
+
 // Interruptor de mantenimiento controlado mediante GitHub. No hay botón público ni rutas de administración expuestas.
 const maintenance=JSON.parse(await readFile('maintenance-mode.json','utf8'));
 if(typeof maintenance.enabled!=='boolean')throw Error('maintenance-mode.json: enabled debe ser booleano');

@@ -14,7 +14,7 @@ test('El interruptor admite solo booleanos, la compilación publica la web norma
 test('La pantalla especial contiene la ilustración, vallas y texto sin controles públicos para activarla',()=>{
  assert.match(page,/<html lang="es">/);
  assert.match(page,/DEA en reformas/);
- assert.match(page,/REFORMAS EN CURSO/);
+ assert.match(page,/REFORMAS EN CURSO|EDICIÓN NAVIDAD 2026/);
  assert.match(page,/vallas/);
  assert.match(page,/c41cf277-5f45-4c08-91b6-f162abad919e\.png/);
  assert.match(page,/prefers-reduced-motion/);

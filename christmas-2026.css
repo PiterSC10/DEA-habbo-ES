@@ -1,31 +1,181 @@
-.dea-xmas-control{padding:12px;text-align:center;background:transparent}.dea-xmas-toggle{font:inherit;font-size:13px;cursor:pointer;border:1px solid #c3a15b;border-radius:20px;padding:9px 16px;background:#142d27;color:#fff4cf}.dea-xmas-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}.dea-xmas-art{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}.dea-xmas-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:3px solid #376945;height:16px}.dea-xmas-lights i{width:7px;height:10px;border-radius:50%;background:#ffcf65;box-shadow:0 0 8px #ffcf65;animation:deaXGlow 3s infinite alternate}.dea-xmas-lights i:nth-child(3n){background:#ef5b62;box-shadow:0 0 8px #ef5b62;animation-delay:-1s}.dea-xmas-lights i:nth-child(3n+1){background:#8ce2a0;box-shadow:0 0 8px #8ce2a0;animation-delay:-2s}.dea-xmas-tree{position:absolute;bottom:12px;width:min(10vw,110px);opacity:.85;image-rendering:pixelated}.dea-xmas-tree.left{left:4px}.dea-xmas-tree.right{right:4px;transform:scaleX(-1)}.dea-xmas-sleigh{position:absolute;top:22px;left:100%;width:180px;animation:deaXFly 65s linear infinite}.dea-xmas-flake{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.65;animation:deaXSnow var(--d) linear var(--delay) infinite}.dea-xmas-greeting{display:grid;gap:4px;text-align:center;padding:12px 8px;background:linear-gradient(110deg,#123b2d,#651f2d,#123b2d);color:#fff4d1;border-block:1px solid #d8b76b}.dea-xmas-greeting strong{font-size:clamp(17px,3vw,30px);letter-spacing:1px}.dea-xmas-greeting span{font-size:13px}html[data-dea-christmas] .dea-premium-card,html[data-dea-christmas] .dea-party-card{border-color:#d9ba72;box-shadow:0 0 14px #d6a94830}html[data-dea-christmas] .dea-premium-header,html[data-dea-christmas] .home-bar{border-bottom:2px solid #d9ba72}html[data-dea-christmas] .dea-premium-card:hover{border-color:#93c99c}@keyframes deaXGlow{to{opacity:.45}}@keyframes deaXSnow{to{transform:translate3d(24px,105vh,0)}}@keyframes deaXFly{0%,80%{transform:translateX(0)}95%,100%{transform:translateX(calc(-100vw - 200px))}}@media(max-width:600px){.dea-xmas-tree{display:none}.dea-xmas-lights i:nth-child(even){display:none}.dea-xmas-sleigh{width:110px}}@media(prefers-reduced-motion:reduce){.dea-xmas-art *{animation:none!important}.dea-xmas-flake,.dea-xmas-sleigh{display:none}}html[data-dea-christmas-still] .dea-xmas-art *{animation:none!important}html[data-dea-christmas-still] .dea-xmas-flake,html[data-dea-christmas-still] .dea-xmas-sleigh{display:none}
-/* Premium festive skin — all existing controls remain live. */
-html[data-dea-christmas]{--x-red:#861b2b;--x-gold:#eac66c;--x-green:#103d31;--x-night:#071b36}
-html[data-dea-christmas] body{background:#071b36 url('/christmas-village.svg') center bottom/cover fixed}
-html[data-dea-christmas] .shell-home,html[data-dea-christmas] .app-layout,html[data-dea-christmas] .main{background-color:transparent!important}
-html[data-dea-christmas] .dea-entry-header,html[data-dea-christmas] .topbar,html[data-dea-christmas] .side-head{background:linear-gradient(180deg,#0b2446eF,#07172eF5)!important;border-bottom:3px solid #eac66c!important;box-shadow:0 5px 0 #fff3,0 8px 20px #0008}
-html[data-dea-christmas] .dea-entry-header,html[data-dea-christmas] .topbar{background-image:linear-gradient(90deg,#07172ee8,#07172e66),url('/christmas-village.svg')!important;background-position:center 35%!important;background-size:cover!important}
-html[data-dea-christmas] .side{background:linear-gradient(180deg,#103c32,#071e29)!important;border-right:2px solid #b98b47}
-html[data-dea-christmas] .side-group{background:#791e2b!important;color:#fff2cc!important;border-top:3px solid #e9f5ff;border-radius:8px;padding:8px}
-html[data-dea-christmas] .side-item{color:#f5f7ff!important;border-bottom:1px solid #ffffff20}
-html[data-dea-christmas] .side-item:hover,html[data-dea-christmas] .side-item.active{background:#8b2030!important;color:#fff!important;box-shadow:inset 0 0 0 1px #d5ae62}
-html[data-dea-christmas] .dea-premium-tabs a,html[data-dea-christmas] .dea-neon-quick,html[data-dea-christmas] .dea-premium-card{background-color:#751b2a!important;border:2px solid #d7ad59!important;border-top:6px solid #edf6ff!important;border-radius:12px!important;box-shadow:0 4px 0 #39101c,0 0 15px #e5b84b30!important}
-html[data-dea-christmas] .dea-premium-card{background-image:linear-gradient(150deg,#a52d38,#46111d)!important;overflow:hidden}
-html[data-dea-christmas] .dea-premium-card:after{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:url('/christmas-trim.svg') repeat-x top left/100px 18px;pointer-events:none;z-index:2}
-html[data-dea-christmas] .dea-premium-card:hover{border-color:#ffe49c!important;box-shadow:0 0 24px #e5b84b80!important}
-html[data-dea-christmas] .dea-premium-card strong,html[data-dea-christmas] .dea-premium-card h3,html[data-dea-christmas] .dea-premium-card p{color:#fff6e0!important}
-html[data-dea-christmas] .dea-premium-dashboard-heading{background:#081d36e8;border:2px solid #d5ad61;border-radius:14px;padding:18px}
-html[data-dea-christmas] .dea-xmas-greeting{position:relative;min-height:160px;box-sizing:border-box;align-content:center;gap:10px;padding:26px 12px;background:linear-gradient(90deg,#071b36a8,#071b36df,#071b36a8),url('/christmas-village.svg') center 58%/cover;border:2px solid #eac66c;border-top:8px solid #f4faff;border-radius:16px;box-shadow:0 8px 30px #0006;margin:10px 0 18px}
-html[data-dea-christmas] .dea-xmas-greeting strong{font-size:clamp(24px,4vw,48px);color:#ffe3a0;text-shadow:0 3px 0 #7c1727,0 0 20px #ffbc5455;font-weight:900}
-html[data-dea-christmas] .dea-xmas-greeting span{font-size:clamp(13px,1.7vw,19px);color:white}
-html[data-dea-christmas] .dea-entry-hero .dea-premium-art{opacity:.25}
-html[data-dea-christmas] .dea-entry-hero{background:#071b36 url('/christmas-village.svg') center/cover!important;border:3px solid #eac66c!important;border-top:8px solid #f5fbff!important}
-html[data-dea-christmas] .dea-entry-hero .dea-premium-hero-copy{background:#071b36d9;border:2px solid #eac66c;border-radius:18px;padding:clamp(16px,3vw,38px);max-width: min(92%,680px);box-sizing:border-box}
-html[data-dea-christmas] .dea-premium-primary,html[data-dea-christmas] .dea-party-action{background:linear-gradient(#247c4b,#10452e)!important;color:#fff!important;border:2px solid #eac66c!important;box-shadow:0 0 20px #eac66c55!important}
-html[data-dea-christmas] .dea-party-card,html[data-dea-christmas] .dea-modal section{border:3px solid #d8ad59!important;border-top:9px solid #f5fbff!important;background:#102b40!important}
-html[data-dea-christmas] .dea-entry-footer,html[data-dea-christmas] .dea-credit{background:#071b36f5!important;border-top:5px solid #f5fbff!important}
-.dea-xmas-scene{position:absolute;inset:auto 0 0;height:35px;background:url('/christmas-trim.svg') repeat-x bottom/180px 35px;opacity:.9}
-.dea-xmas-tree{width:min(12vw,140px);bottom:25px;opacity:1}
-.dea-xmas-lights{height:22px;background:url('/christmas-trim.svg') repeat-x top/130px 24px}
-.dea-xmas-toggle{background:linear-gradient(#26754a,#103c32);border:2px solid #eac66c;font-weight:800}
-@media(max-width:680px){html[data-dea-christmas] .dea-xmas-greeting{min-height:130px;margin:8px 4px}html[data-dea-christmas] .dea-entry-hero .dea-premium-hero-copy{max-width:96%;padding:14px}.dea-xmas-scene{height:18px;background-size:100px 18px}}
+.navidad-toggle {
+  border:1px solid #d5ad61; border-radius:.9rem; padding:.65rem .95rem; min-height:44px;
+  color:#fff1c8; background:linear-gradient(#1b593c,#071e17); cursor:pointer; font:inherit; font-weight:800;
+}
+.navidad-toggle:focus-visible, .navidad-radio :focus-visible, .navidad-button:focus-visible {
+  outline:3px solid #fff2b6; outline-offset:3px;
+}
+[data-dea-christmas] {
+  --x-gold:#f2cc78; --x-night:#07142d;
+  --x-red:radial-gradient(ellipse at 50% 0%,#a72a36,#681224 58%,#360917);
+  --x-green:linear-gradient(#123e31,#071e20);
+  --x-snow:url('/assets/navidad/nieve.webp');
+  --x-trim:url('/assets/navidad/guirnalda.webp');
+  --x-scene:url('/assets/navidad/paisaje.webp');
+  --x-header:url('/assets/navidad/cabecera.webp');
+}
+html[data-dea-christmas] body {
+  background:#06142a var(--x-scene) center top / cover fixed no-repeat;
+}
+[data-dea-christmas] :is(.shell-home,.app-layout,.main) {background-color:transparent!important}
+[data-dea-christmas] :is(.dea-entry-header,.topbar) {
+  background:#0b1c3e var(--x-header) center / cover no-repeat!important;
+  border-bottom:2px solid var(--x-gold)!important;
+  box-shadow:0 6px 20px #000b;
+}
+[data-dea-christmas] .dea-entry-header {min-height:clamp(86px,9vw,145px)}
+[data-dea-christmas] .dea-entry-header .dea-premium-brand {
+  background:#061029e8; border:1px solid #977144; border-radius:12px; padding:6px 10px;
+}
+[data-dea-christmas] .dea-entry-header-note {background:#061029e8;border-radius:8px;padding:.5rem}
+[data-dea-christmas] :is(.topbar,.side-head) {color:#fff3d0}
+[data-dea-christmas] .topbar :is(a,button) {color:#fff5d5;text-shadow:0 1px 5px #000}
+[data-dea-christmas] :is(.side,.side-head) {background:var(--x-green)!important;border-color:#967340}
+[data-dea-christmas] .side-group {background:var(--x-red);color:#fff1ca;border:1px solid #ab783c;border-radius:8px}
+[data-dea-christmas] .side-item {background:var(--x-green);color:#fff4db;border-bottom:1px solid #d2b77438}
+[data-dea-christmas] .side-item:is(:hover,.active), [data-dea-christmas] .dea-premium-tabs [aria-current] {background:var(--x-red)!important}
+[data-dea-christmas] :is(.dea-premium-card,.dea-premium-tabs a,.dea-neon-quick,.dea-premium-primary,.navidad-button,.navidad-dialog,.dea-modal section,.dea-party-card) {
+  background:var(--x-red)!important; color:#fff4dc!important;
+  border:2px solid #dcb15b!important; border-radius:14px!important;
+  box-shadow:inset 0 0 0 2px #4f2434,inset 0 0 0 3px #ffd17a77,0 5px 16px #0009!important;
+}
+[data-dea-christmas] :is(.dea-premium-card,.dea-premium-tabs a,.dea-neon-quick,.navidad-dialog,.dea-modal section) {position:relative}
+[data-dea-christmas] :is(.dea-premium-card,.dea-neon-quick,.navidad-dialog,.dea-modal section)::before {
+  content:''; pointer-events:none; position:absolute; z-index:2; inset:-3px 0 auto; height:18px;
+  background:var(--x-snow) center top / 130px 30px repeat-x;
+}
+[data-dea-christmas] .dea-premium-card {min-height:150px;overflow:hidden}
+[data-dea-christmas] .dea-premium-card-art {opacity:.25}
+[data-dea-christmas] .dea-premium-card :is(h2,p,small) {color:#fff4dd!important;text-shadow:0 1px 4px #270009}
+[data-dea-christmas] .dea-premium-card :is(svg,.dea-premium-icon) {color:#ffdc7f}
+[data-dea-christmas] :is(.dea-premium-card,.dea-premium-primary,.navidad-button):is(:hover,:active) {
+  filter:brightness(1.16); border-color:#fff1be!important;
+}
+[data-dea-christmas] .dea-premium-card:hover::after,
+[data-dea-christmas] .dea-premium-primary:active::after {
+  content:''; position:absolute; pointer-events:none; right:6px; bottom:4px;
+  width:40px;height:40px;background:url('/assets/navidad/regalo.webp') center / contain no-repeat;
+  animation:navidad-gift .45s ease-out both;
+}
+[data-dea-christmas] .dea-premium-dashboard-heading {display:none}
+[data-dea-christmas] .dea-entry-hero {
+  isolation:isolate; display:grid!important; align-content:center; min-height:clamp(560px,56vw,780px);
+  background:#101f3c var(--x-scene) center / cover no-repeat!important;
+  border:2px solid var(--x-gold)!important; overflow:hidden;
+}
+[data-dea-christmas] .dea-entry-hero :is(.dea-premium-art,.dea-premium-light,.dea-premium-eyebrow,#premium-title,.dea-premium-values,.dea-premium-hero-copy>p) {display:none!important}
+[data-dea-christmas] .dea-entry-hero .dea-premium-hero-copy {
+  position:relative; max-width:none; width:100%; margin:auto; padding:15px 0 26px; text-align:center;
+}
+[data-dea-christmas] .dea-premium-primary {position:relative;min-height:48px;display:inline-flex!important;align-items:center;margin:10px auto}
+.navidad-banner {
+  position:relative; isolation:isolate; display:grid; justify-items:center; align-content:center;
+  text-align:center; min-height:390px; padding:46px 8px 26px;
+  margin:0 0 16px; overflow:hidden;
+  background:var(--x-scene) center 49% / cover no-repeat; border:2px solid #dcb15b; border-radius:18px;
+}
+.navidad-welcome {background:none;border:0;margin:0;min-height:0;padding:49px 4px 8px;border-radius:0}
+.navidad-banner::before {
+  content:''; position:absolute; inset:0 0 auto; height:42px; z-index:2;
+  background:var(--x-trim) center top / 231px 42px repeat-x; pointer-events:none;
+  animation:navidad-glow 4s ease-in-out infinite alternate;
+}
+.navidad-sign {
+  position:relative; z-index:1; width:min(73%,640px); padding:14px 10px 24px;
+  background:var(--x-red); border:3px double #f4cd76;
+  border-radius:38% 38% 17% 17% / 24% 24% 18% 18%; box-shadow:0 8px 34px #050c21,inset 0 0 22px #ffc55a24;
+}
+.navidad-sign :is(h1,h2) {margin:0;color:#ffefb0;font:bold clamp(23px,3.8vw,59px)/.99 Georgia,serif;text-shadow:0 3px 1px #531a17,0 1px 12px #ffaa42a8}
+.navidad-sign :is(span,em) {display:block}
+.navidad-sign span {font-size:.64em;color:#fff4db}
+.navidad-sign em {font-style:normal;margin:.14em 0}
+.navidad-shield {width:clamp(72px,10vw,130px);height:auto;margin:-38px auto 4px;display:block;filter:drop-shadow(0 3px 6px #000b)}
+.navidad-bells {width:clamp(34px,6vw,65px);position:absolute;bottom:-24px;left:50%;transform:translateX(-50%)}
+.navidad-banner p {z-index:1;color:#fff6e3;background:#06152de8;border-radius:10px;padding:7px 12px;margin:27px 5px 0;font:700 clamp(14px,1.7vw,21px)/1.25 Georgia,serif}
+.navidad-banner .navidad-greeting-copy {margin:5px 4px 0;font-size:clamp(13px,1.4vw,16px)}
+.navidad-banner :is(.navidad-tree,.navidad-snowman,.navidad-present,.navidad-lantern) {position:absolute;bottom:0;height:auto;pointer-events:none}
+.navidad-tree {left:0;width:min(21%,178px);animation:navidad-glow 3.5s ease-in-out infinite alternate}
+.navidad-snowman {right:0;width:min(18%,146px)}
+.navidad-present {left:16%;width:min(9%,89px)}
+.navidad-lantern {right:16%;width:min(8%,63px);animation:navidad-glow 5s ease-in-out infinite alternate}
+[data-dea-christmas] :is(.dea-entry-footer,.dea-credit,footer) {
+  color:#fff1d2; background:#07142d url('/assets/navidad/pie.webp') center top / auto 56px repeat-x!important;
+  padding-top:65px!important;
+}
+.navidad-clock {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5px 8px;
+  width:fit-content; max-width:100%; margin:9px auto; padding:6px 12px;
+  border:1px solid #d5ae66; border-radius:13px; background:#091b33f5; color:#fff3d4;
+}
+.navidad-clock strong {margin-right:5px;font-size:.81rem}
+.navidad-clock span {display:grid;min-width:42px;text-align:center;padding:3px 5px;background:#781629;border:1px solid #c3954a;border-radius:7px}
+.navidad-clock b {font-variant-numeric:tabular-nums;font-size:1.04rem;line-height:1}
+.navidad-clock small {font-size:.63rem}
+.navidad-date {position:relative;text-align:center;background:var(--x-red);color:#fff2cb;padding:11px;font-weight:800;border-block:1px solid #d7ad60;overflow:hidden}
+[data-navidad-date='oro'] .navidad-date {background:#4b3316}
+[data-navidad-date='reyes'] .navidad-date {background:#202d61 url('/assets/navidad/regalo.webp') right 6px center / 28px auto no-repeat}
+.navidad-fireworks {position:absolute;inset:50% 10% auto auto;pointer-events:none}
+.navidad-fireworks i {position:absolute; width:4px;height:4px;border-radius:50%;background:#ffdf88;box-shadow:0 0 6px #ffcd55;animation:navidad-burst 3.5s infinite}
+.navidad-dialog {width:min(92vw,480px);padding:24px;text-align:center}
+.navidad-dialog::backdrop {background:#060c21bf}
+.navidad-dialog img {max-width:118px;height:auto}
+.navidad-dialog h2 {font:700 clamp(22px,6vw,34px)/1.1 Georgia,serif;color:#ffde8c}
+.navidad-button {padding:8px 14px;min-height:44px;font:inherit;font-weight:800;cursor:pointer}
+.navidad-music-link {display:block;margin:10px auto}
+.navidad-radio {
+  width:min(380px,100%); margin:12px auto; padding:10px 14px; color:#fff2cb;
+  background:var(--x-red); border:2px solid #d7a654; border-radius:13px; box-shadow:0 5px 15px #0008;
+}
+.navidad-radio summary {cursor:pointer;font-weight:900;min-height:32px}
+.navidad-radio :is(select,button) {font:inherit;min-height:44px;color:#fff1d1;background:#142e23;border:1px solid #d7a654;border-radius:8px;padding:5px 9px}
+.navidad-radio :is(a,small) {display:block;color:#ffdf8a;margin-top:8px}
+.navidad-radio-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.navidad-radio select {max-width:100%}
+.navidad-eq {display:inline-flex;gap:2px;align-items:end;height:14px;margin-left:10px}
+.navidad-eq i {background:#ffcd75;width:3px;height:100%;transform:scaleY(.28);transform-origin:bottom}
+.navidad-radio[data-playing] i {animation:navidad-eq .58s infinite alternate}
+.navidad-radio i:nth-child(even) {animation-delay:-.21s}
+.navidad-effects {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+.navidad-flake {position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;box-shadow:0 0 4px #c6e7ff;opacity:var(--alpha);animation:navidad-fall var(--time) var(--delay) linear infinite}
+.navidad-fly {position:absolute;top:10px;left:0;width:min(34vw,470px);transform:translateX(-110%);animation:navidad-cross 60s linear infinite}
+.navidad-fly img {display:block;width:100%;height:auto}
+.navidad-train {animation-delay:30s;top:30px}
+.navidad-steam {position:absolute;top:26%;right:19%;width:7px;height:7px;border-radius:50%;background:#e5edfe;filter:blur(3px);animation:navidad-steam 1.8s infinite}
+.navidad-steam:nth-child(3) {animation-delay:-.6s}
+.navidad-steam:nth-child(4) {animation-delay:-1.2s}
+@keyframes navidad-steam {to{transform:translate(-28px,-24px) scale(3);opacity:0}}
+@keyframes navidad-eq {to{transform:scaleY(1)}}
+@keyframes navidad-burst {0%,30%,100%{opacity:0}10%{opacity:1}30%{transform:rotate(var(--a)) translateX(55px);opacity:0}}
+@keyframes navidad-gift {from{opacity:0;transform:translateY(12px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes navidad-fall {to{transform:translate(var(--drift),103vh)}}
+@keyframes navidad-cross {0%{transform:translateX(-110%)}24%,100%{transform:translateX(calc(100vw + 10px))}}
+@keyframes navidad-glow {to{filter:brightness(1.22) saturate(1.13)}}
+[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-eq i,.navidad-fireworks i,.navidad-banner)::before,
+[data-navidad-hidden] :is(.navidad-flake,.navidad-fly,.navidad-steam,.navidad-tree,.navidad-lantern,.navidad-eq i,.navidad-fireworks i) {animation-play-state:paused!important}
+.navidad-clock[hidden],.navidad-date[hidden],.navidad-radio[hidden],.navidad-radio-controls[hidden],.navidad-toggle[hidden] {display:none!important}
+@media(max-width:680px) {
+  [data-dea-christmas] {--x-header:url('/assets/navidad/cabecera-movil.webp');--x-scene:url('/assets/navidad/paisaje-movil.webp')}
+  html[data-dea-christmas] body {background-attachment:scroll;background-size:100% auto}
+  [data-dea-christmas] .dea-entry-header {min-height:76px}
+  [data-dea-christmas] .dea-entry-hero {min-height:520px}
+  .navidad-banner {min-height:285px;padding-top:51px}
+  .navidad-welcome {min-height:0}
+  .navidad-sign {width:min(82%,420px)}
+  .navidad-sign :is(h1,h2) {font-size:clamp(24px,6.8vw,39px)}
+  .navidad-tree {width:25%}
+  .navidad-snowman {width:21%}
+  .navidad-clock {gap:4px;padding:5px;max-width:calc(100% - 8px)}
+  .navidad-clock strong {width:100%;text-align:center}
+  .navidad-fly {width:53vw}
+  .navidad-flake:nth-of-type(n+24) {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .navidad-effects,.navidad-fireworks {display:none}
+  .navidad-banner::before,.navidad-tree,.navidad-lantern,.navidad-radio .navidad-eq i {animation:none!important}
+  [data-dea-christmas] :is(.dea-premium-primary,.dea-premium-card)::after {animation:none!important}
+}
+.navidad-bow {position:absolute;width:clamp(28px,5vw,55px);right:6%;top:-12px}
+.navidad-train .navidad-wheel {position:absolute;left:4.62%;top:75%;width:5%;border-radius:50%;animation:navidad-spin .65s linear infinite}
+.navidad-sleigh::after {content:'';position:absolute;inset:auto 70% 12% -25%;height:4px;background:linear-gradient(90deg,transparent,#ffda74);box-shadow:0 0 8px #ffc756;border-radius:50%}
+@keyframes navidad-spin {to{transform:rotate(360deg)}}
+[data-navidad-hidden] .navidad-wheel {animation-play-state:paused}

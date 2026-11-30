@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "force": false,
+  "start": "2026-12-01",
+  "end": "2027-01-06",
+  "timeZone": "Europe/Madrid",
+  "snow": 36,
+  "animations": true,
+  "title": "DEA CHRISTMAS EDITION 2026",
+  "subtitle": "La magia de la Navidad llega a nuestra agencia.",
+  "greeting": "¡Felices fiestas de parte de todo el equipo DEA!"
+}

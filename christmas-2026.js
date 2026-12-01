@@ -176,7 +176,7 @@ function placeSleigh() {
   const bar = header?.getBoundingClientRect();
   const dock = radio?.getBoundingClientRect();
   const top = Math.max(12,(dock?.bottom || 0)+4);
-  const headerAboveRadio = bar && dock && bar.bottom <= dock.top;
+  const headerAboveRadio = bar && dock && dock.top > 12 && bar.bottom <= dock.top;
   const safeTop = headerAboveRadio ? 12 : top;
   const position = bar && bar.bottom > safeTop ? Math.max(safeTop,bar.top+4) : top;
   root.style.setProperty('--navidad-sleigh-top',position+'px');

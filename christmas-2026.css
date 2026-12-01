@@ -232,11 +232,11 @@ html[data-dea-christmas] body {
 .navidad-effects {z-index:auto}
 .navidad-effects :is(.navidad-flake,.navidad-train) {z-index:18}
 .navidad-effects .navidad-sleigh {
-  z-index:51;
+  z-index:120;
   top:max(88px,calc(env(safe-area-inset-top, 0px) + 72px));
   animation:navidad-sleigh-cross 60s 23s linear infinite;
 }
-#dea-radio:has(.dr-dropdown:not([hidden]),.dr-overlay:not([hidden])) {z-index:52!important}
+#dea-radio:has(.dr-dropdown:not([hidden]),.dr-overlay:not([hidden])) {z-index:121!important}
 @keyframes navidad-sleigh-cross {
   0% {transform:translateX(-140%)}
   20%,100% {transform:translateX(calc(100vw + 90px))}

@@ -170,6 +170,17 @@ function invite(today) {
   try { localStorage.setItem('dea-navidad-v3-bienvenida-radio','1'); } catch {}
 }
 
+function placeSleigh() {
+  const header = document.querySelector('.topbar, .dea-entry-header');
+  const radio = document.getElementById('dea-radio');
+  const bar = header?.getBoundingClientRect();
+  const dock = radio?.getBoundingClientRect();
+  const top = Math.max(12,(dock?.bottom || 0)+4);
+  const headerAboveRadio = bar && dock && bar.bottom <= dock.top;
+  const safeTop = headerAboveRadio ? 12 : top;
+  const position = bar && bar.bottom > safeTop ? Math.max(safeTop,bar.top+4) : top;
+  root.style.setProperty('--navidad-sleigh-top',position+'px');
+}
 function update() {
   const now = Date.now();
   const today = dateFormat.format(now);
@@ -195,6 +206,7 @@ function update() {
     delete root.dataset.navidadDate;
   } else {
     if (!scene) scene = decorate();
+    placeSleigh();
     const target = landing?.querySelector('.dea-premium-hero-copy') || directory;
     if (target && title?.parentNode !== target) {
       title = banner(Boolean(landing));
@@ -239,6 +251,8 @@ function queueLandscape(event) {
   scrollFrame = requestAnimationFrame(()=>{
     scrollFrame = 0;
     root.style.setProperty('--navidad-scroll', Math.min(110,offset*.14)+'px');
+    placeSleigh();
   });
 }
 window.addEventListener('scroll',queueLandscape,{capture:true,passive:true});
+window.addEventListener('resize',()=>{ if (scene) placeSleigh(); },{passive:true});

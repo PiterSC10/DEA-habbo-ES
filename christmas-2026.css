@@ -186,15 +186,6 @@ html[data-dea-christmas] body {
   background:var(--x-snow) center top / 100px 23px repeat-x;
 }
 [data-dea-christmas] .dea-premium-icon {position:relative}
-[data-dea-christmas] .dea-premium-card:is([data-premium-section="publico"],[data-premium-section="musica"],[data-premium-section="noticias"]) .dea-premium-icon::after {
-  content:''; position:absolute; width:24px; height:24px; top:-11px; right:-8px; pointer-events:none;
-  background:var(--navidad-card-ornament) center / contain no-repeat;
-  filter:drop-shadow(0 2px 3px #010817);
-}
-[data-premium-section="publico"] {--navidad-card-ornament:url('/assets/navidad/noel.webp')}
-[data-premium-section="musica"] {--navidad-card-ornament:url('/assets/navidad/campanas.webp')}
-[data-premium-section="noticias"] {--navidad-card-ornament:url('/assets/navidad/regalo.webp')}
-
 .navidad-effects {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:18}
 .navidad-flake {position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#eef8ff;box-shadow:0 0 4px #a5d6ff;opacity:var(--alpha);animation:navidad-fall var(--time) var(--delay) linear infinite}
 .navidad-flake-near {background:white;box-shadow:0 0 8px #d2eaff;filter:blur(.45px)}
@@ -243,4 +234,63 @@ html[data-dea-christmas] body {
 }
 @media(max-width:800px) {
   .navidad-effects .navidad-sleigh {top:max(115px,calc(env(safe-area-inset-top, 0px) + 100px))}
+}
+
+/* A clean winter scene behind the live heading and navigation. */
+[data-dea-christmas] .app-area-publico .topbar {
+  background:linear-gradient(90deg,#061428f5 0%,#061428a8 42%,#06142868 75%,#061428ba),var(--x-scene) center 34% / cover no-repeat!important;
+  gap:12px;
+}
+[data-dea-christmas] .topbar .switch-head {
+  position:relative; flex:0 1 auto; gap:9px; padding:7px 12px;
+  background:#07182bee; border:1px solid #e8c270a1; border-radius:12px;
+}
+[data-dea-christmas] .topbar-title {
+  color:#fff1ca; font-size:clamp(16px,1.55vw,24px); line-height:1.13;
+  letter-spacing:.045em; overflow-wrap:normal;
+}
+[data-dea-christmas] .topbar-sub {
+  color:#e4effb; font-size:12px; line-height:1.35;
+}
+[data-dea-christmas] :is(.dea-top-home,.dea-entry-header .dea-premium-brand,.dea-premium-icon) {position:relative}
+[data-dea-christmas] :is(.dea-top-home,.dea-entry-header .dea-premium-brand)::after {
+  content:'';position:absolute;z-index:1;pointer-events:none;left:-9px;top:-12px;width:33px;height:26px;
+  background:url('/assets/navidad/gorro.webp') center / contain no-repeat;
+}
+.navidad-effects .navidad-sleigh {
+  top:var(--navidad-sleigh-top,115px);
+  width:clamp(225px,36vw,530px);
+  filter:drop-shadow(0 3px 4px #041226) drop-shadow(0 1px 5px #ffe4a763);
+}
+[data-dea-christmas] .dea-premium-card-art {
+  opacity:1;
+  isolation:isolate;
+}
+[data-dea-christmas] .dea-premium-card-art img {
+  filter:brightness(.83) saturate(.92);
+}
+[data-dea-christmas] .dea-premium-card-art::before,
+[data-dea-christmas] .dea-premium-card-art::after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+}
+[data-dea-christmas] .dea-premium-card-art::before {
+  background:linear-gradient(180deg,#9acaff32,transparent 36%,#0510208c 63%,#061529 100%),
+    var(--x-trim) center top / auto 29px repeat-x;
+}
+[data-dea-christmas] .dea-premium-card-art::after {
+  background:var(--navidad-card-decoration, url('/assets/navidad/arbol.webp')) 95% 48% / auto 30% no-repeat,
+    url('/assets/navidad/regalo.webp') 7% 59% / auto 18% no-repeat;
+  filter:drop-shadow(0 3px 5px #061426a8);
+}
+[data-dea-christmas] .dea-premium-card:nth-child(3n+2) {--navidad-card-decoration:url('/assets/navidad/muneco.webp')}
+[data-dea-christmas] .dea-premium-card:nth-child(3n) {--navidad-card-decoration:url('/assets/navidad/campanas.webp')}
+[data-dea-christmas] .dea-premium-card .dea-premium-icon::after {
+  content:'';position:absolute;z-index:2;pointer-events:none;top:-11px;right:-8px;width:26px;height:22px;
+  background:url('/assets/navidad/gorro.webp') center / contain no-repeat;
+}
+@media(max-width:710px) {
+  [data-dea-christmas] .app-area-publico .topbar {gap:8px;padding:8px 10px!important}
+  [data-dea-christmas] .topbar .switch-head {max-width:100%;padding:5px 8px}
+  [data-dea-christmas] .topbar-sub {font-size:11px}
+  .navidad-effects .navidad-sleigh {width:clamp(220px,64vw,300px)}
 }

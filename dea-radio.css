@@ -107,3 +107,39 @@
 }
 #dea-radio .dr-invite {display:none}
 #dea-radio .dr-dock {border-radius:13px}
+
+/* The public header owns the player position while the audio stays persistent. */
+.app-area-publico .topbar:has(.dea-top-radio) {
+  position:sticky;top:0;z-index:110;
+}
+.app-area-publico .topbar > .dea-top-radio {flex:1 1 270px;min-width:0;max-width:570px}
+.dea-top-radio #dea-radio {
+  position:relative!important;z-index:auto!important;inset:auto!important;
+  padding:0!important;background:none;
+}
+.dea-top-radio #dea-radio .dr-dock {margin:0;min-height:44px}
+.dea-top-radio #dea-radio .dr-dropdown {max-height:min(65dvh,430px)}
+@media(max-width:710px) {
+  .dea-premium-public .topbar:has(.dea-top-radio) {
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:42px 44px;
+    align-items:center;
+  }
+  .dea-premium-public .topbar:has(.dea-top-radio) > .switch-head {
+    grid-column:1;grid-row:1;width:auto;min-width:0;
+  }
+  .dea-premium-public .topbar > .dea-cafe-public-tab {
+    grid-column:2;grid-row:1;justify-self:end;
+  }
+  .dea-premium-public .topbar > .dea-top-radio {
+    grid-column:1/-1;grid-row:2;max-width:none;
+  }
+  .dea-top-radio #dea-radio .dr-dock {
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-areas:"top bottom"!important;
+    padding:3px 6px!important;align-items:center;
+  }
+  .dea-top-radio #dea-radio :is(.dr-mark,.dr-expand) {display:none}
+  .dea-top-radio #dea-radio .dr-brand strong {font-size:10px}
+  .dea-top-radio #dea-radio .dr-dropdown {left:auto;right:0}
+}

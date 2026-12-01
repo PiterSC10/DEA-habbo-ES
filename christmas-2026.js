@@ -191,7 +191,7 @@ function invite(today) {
 
 function mountChristmasArt() {
   const header = document.querySelector('.topbar, .dea-entry-header');
-  if (header && header.previousElementSibling !== flight) header.before(flight);
+  if (header && header.nextElementSibling !== flight) header.after(flight);
   for (const card of document.querySelectorAll('.dea-premium-card[data-premium-section]')) {
     const key = card.dataset.premiumSection;
     const frame = card.querySelector('.dea-premium-card-art');

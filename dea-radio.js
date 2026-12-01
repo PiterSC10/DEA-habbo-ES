@@ -58,7 +58,15 @@ root.innerHTML=`<aside class="dr-invite" aria-label="Disfruta de la radio DEA"><
 <div class="dr-bottom"><div class="dr-select-wrap"><button type="button" class="dr-picker" data-picker aria-expanded="false" aria-controls="dr-stations">01 · Colombia Lounge <span aria-hidden="true">⌄</span></button><div class="dr-dropdown" id="dr-stations" data-dropdown hidden></div></div><button type="button" class="dr-expand" data-expand aria-label="Abrir las 19 emisoras" title="Ver 19 emisoras">19</button></div>
 </div>
 <div class="dr-overlay" data-overlay hidden><div class="dr-panel" role="dialog" aria-modal="true" aria-label="Emisoras de DEA Radio Station"><div class="dr-panel-head"><div><strong>DEA RADIO STATION</strong><small>Elige una de nuestras 19 emisoras</small></div><button type="button" class="dr-close" data-close aria-label="Cerrar">×</button></div><div class="dr-grid" data-grid></div><p class="dr-status" data-status role="status">Selecciona una emisora para escucharla.</p></div></div>`;
-const app=document.getElementById('app');if(app)document.body.insertBefore(root,app);else document.body.appendChild(root);
+const app=document.getElementById('app');
+function positionRadio(){
+ const slot=app?.querySelector('[data-radio-slot]');
+ if(slot){if(root.parentNode!==slot)slot.append(root);}
+ else if(app){if(root.nextElementSibling!==app)app.before(root);}
+ else if(!root.isConnected)document.body.append(root);
+}
+positionRadio();
+if(app)new MutationObserver(positionRadio).observe(app,{childList:true});
 const audio=new Audio();audio.preload='none';audio.volume=1;
 let selected=firstRegular,playing=false,request=0,focusBefore=null;
 const $=q=>root.querySelector(q),$$=q=>root.querySelectorAll(q);

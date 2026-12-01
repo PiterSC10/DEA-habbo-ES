@@ -48,11 +48,16 @@ function decorate() {
   layer.append(art('trineo','navidad-fly navidad-sleigh'));
   const train = make('div','navidad-fly navidad-train');
   const wheel = art('rueda','navidad-wheel');
-  train.append(art('tren'),...Array.from({length:3},()=>make('i','navidad-steam')),wheel);
+  train.append(art('tren'),...Array.from({length:5},(_,i)=>{
+    const puff = make('i','navidad-steam');
+    puff.style.setProperty('--puff-delay',(-i*.38)+'s');
+    return puff;
+  }),wheel);
   layer.append(train);
   for (let i=0;i<38;i++) {
-    const flake = make('i','navidad-flake');
-    for (const [name,value] of Object.entries({x:(i*37.19)%100+'%',time:(8+i%14)+'s',delay:(-i*.81)+'s',size:(2+i%4)+'px',drift:(i%2 ? 52 : -42)+'px',alpha:(.28+i%6*.12)})) {
+    const near = i%4===0;
+    const flake = make('i','navidad-flake'+(near?' navidad-flake-near':''));
+    for (const [name,value] of Object.entries({x:(i*37.19)%100+'%',time:(near?5+i%5:11+i%13)+'s',delay:(-i*.81)+'s',size:(near?4+i%3:2+i%2)+'px',drift:(i%2 ? 52 : -42)+'px',alpha:(.28+i%6*.12)})) {
       flake.style.setProperty('--'+name,value);
     }
     layer.append(flake);
@@ -112,6 +117,7 @@ function welcomeReady() {
 }
 
 function invite(today) {
+  if (popup?.open) return;
   if (popupShown || today > config.inaugurationUntil) {
     welcomeReady();
     return;
@@ -138,10 +144,12 @@ function invite(today) {
   const actions = make('div','navidad-dialog-actions');
   const radio = document.getElementById('dea-radio');
   let openStations = false;
-  popup.append(art('noel'),heading);
+  const illustration = make('div','navidad-dialog-scene');
+  illustration.append(art('noel','navidad-dialog-noel'),art('trineo','navidad-dialog-sleigh'));
+  popup.append(illustration,heading);
   if (radio) {
     popup.append(make('p','','Especial Navidad · Cuatro emisoras de DEA Radio Station'));
-    const listen = make('button','navidad-button navidad-dialog-radio','Ver emisoras navideñas');
+    const listen = make('button','navidad-button navidad-dialog-radio','Escuchar DEA Navidad FM');
     listen.type = 'button';
     listen.onclick = () => {
       openStations = true;
@@ -153,12 +161,12 @@ function invite(today) {
   popup.append(actions);
   popup.addEventListener('close',event=>{
     event.currentTarget.remove();
+    root.setAttribute('data-dea-christmas-welcome-ready','');
     if (openStations) radio.dispatchEvent(new Event('dea:show-christmas-stations'));
     window.dispatchEvent(new Event('dea:initial-popup-closed'));
   },{once:true});
   document.body.append(popup);
   popup.showModal();
-  welcomeReady();
   try { localStorage.setItem('dea-navidad-v3-bienvenida-radio','1'); } catch {}
 }
 
@@ -220,3 +228,17 @@ const app = document.getElementById('app');
 if (app) new MutationObserver(update).observe(app,{childList:true});
 update();
 setInterval(()=>{ if (!document.hidden) update(); },1000);
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let scrollFrame = 0;
+function queueLandscape(event) {
+  if (scrollFrame || !scene || reducedMotion.matches || document.hidden) return;
+  const scroller = event.target;
+  const offset = scroller instanceof Element && scroller.matches('.main') ? scroller.scrollTop : window.scrollY;
+  if (scroller instanceof Element && !scroller.matches('.main')) return;
+  scrollFrame = requestAnimationFrame(()=>{
+    scrollFrame = 0;
+    root.style.setProperty('--navidad-scroll', Math.min(110,offset*.14)+'px');
+  });
+}
+window.addEventListener('scroll',queueLandscape,{capture:true,passive:true});

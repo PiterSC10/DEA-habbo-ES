@@ -15,7 +15,7 @@
   --x-header:url('/assets/navidad/cabecera.webp');
 }
 html[data-dea-christmas] body {
-  background:#06142a var(--x-scene) center top / cover fixed no-repeat;
+  background:#06142a var(--x-scene) center calc(0px - var(--navidad-scroll, 0px)) / cover fixed no-repeat;
 }
 [data-dea-christmas] :is(.shell-home,.app-layout,.main) {background-color:transparent!important}
 [data-dea-christmas] :is(.dea-entry-header,.topbar) {
@@ -72,7 +72,7 @@ html[data-dea-christmas] body {
   position:relative; isolation:isolate; display:grid; justify-items:center; align-content:center;
   text-align:center; min-height:390px; padding:46px 8px 26px;
   margin:0 0 16px; overflow:hidden;
-  background:var(--x-scene) center 49% / cover no-repeat; border:2px solid #dcb15b; border-radius:18px;
+  background:var(--x-scene) center calc(49% - var(--navidad-scroll, 0px) * .28) / cover no-repeat; border:2px solid #dcb15b; border-radius:18px;
 }
 .navidad-welcome {background:none;border:0;margin:0;min-height:0;padding:49px 4px 8px;border-radius:0}
 .navidad-banner::before {
@@ -168,3 +168,62 @@ html[data-dea-christmas] body {
 
 .navidad-dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 [data-dea-christmas] .navidad-dialog-radio { background: linear-gradient(135deg,#245740,#153529); }
+
+[data-dea-christmas] {
+  --x-blue:linear-gradient(150deg,#1c3e58,#09182b 78%);
+}
+[data-dea-christmas] :is(.dea-premium-card,.dea-premium-tabs a,.dea-neon-quick,.side-group) {
+  background:var(--x-blue)!important;
+  box-shadow:inset 0 0 0 1px #eac57b55,0 5px 16px #0008!important;
+}
+[data-dea-christmas] :is(.side-item.active,.side-item:hover,.dea-premium-tabs [aria-current],.dea-premium-card:hover,.dea-neon-quick:hover) {
+  background:var(--x-green)!important;
+}
+[data-dea-christmas] .dea-premium-card-art {opacity:.48}
+[data-dea-christmas] .dea-premium-card :is(h2,p,small) {text-shadow:0 2px 6px #051021}
+[data-dea-christmas] .dea-premium-tabs a::after {
+  content:''; position:absolute; inset:-3px 4px auto; height:10px; pointer-events:none;
+  background:var(--x-snow) center top / 100px 23px repeat-x;
+}
+[data-dea-christmas] .dea-premium-icon {position:relative}
+[data-dea-christmas] .dea-premium-card:is([data-premium-section="publico"],[data-premium-section="musica"],[data-premium-section="noticias"]) .dea-premium-icon::after {
+  content:''; position:absolute; width:24px; height:24px; top:-11px; right:-8px; pointer-events:none;
+  background:var(--navidad-card-ornament) center / contain no-repeat;
+  filter:drop-shadow(0 2px 3px #010817);
+}
+[data-premium-section="publico"] {--navidad-card-ornament:url('/assets/navidad/noel.webp')}
+[data-premium-section="musica"] {--navidad-card-ornament:url('/assets/navidad/campanas.webp')}
+[data-premium-section="noticias"] {--navidad-card-ornament:url('/assets/navidad/regalo.webp')}
+
+.navidad-effects {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:18}
+.navidad-flake {position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#eef8ff;box-shadow:0 0 4px #a5d6ff;opacity:var(--alpha);animation:navidad-fall var(--time) var(--delay) linear infinite}
+.navidad-flake-near {background:white;box-shadow:0 0 8px #d2eaff;filter:blur(.45px)}
+.navidad-fly {position:absolute;top:clamp(54px,8vh,92px);left:0;width:min(38vw,460px);transform:translateX(-112%);animation:navidad-cross 60s linear infinite}
+.navidad-fly img {display:block;width:100%;height:auto}
+.navidad-train {animation-name:navidad-train-cross}
+.navidad-sleigh {animation-delay:28s}
+.navidad-steam {
+  position:absolute; left:86%; top:1%; width:clamp(7px,1.3vw,17px); aspect-ratio:1;
+  border-radius:50%; background:radial-gradient(circle,#fff 5%,#dce8f4b0 45%,transparent 73%);
+  opacity:0; animation:navidad-steam 1.9s var(--puff-delay) linear infinite;
+}
+@keyframes navidad-train-cross {
+  0%,3% {transform:translateX(-112%)}
+  21%,100% {transform:translateX(calc(100vw + 90px))}
+}
+@keyframes navidad-steam {
+  0% {transform:translate(0,0) scale(.5);opacity:.85}
+  38% {opacity:.58}
+  100% {transform:translate(-66px,-39px) scale(3.2);opacity:0}
+}
+.navidad-dialog-scene {position:relative;min-height:120px;background:var(--x-scene) center 38% / cover;border:1px solid #dcb15b;border-radius:12px;overflow:hidden}
+.navidad-dialog .navidad-dialog-noel {display:block;position:relative;width:90px;margin:12px auto 0}
+.navidad-dialog .navidad-dialog-sleigh {position:absolute;max-width:none;width:47%;right:2%;top:5%}
+[data-dea-christmas] .navidad-dialog-radio {background:var(--x-green)!important}
+@media(max-width:680px) {
+  .navidad-fly {width:64vw;top:73px}
+  [data-dea-christmas] .navidad-banner:not(.navidad-welcome) {background-position:center calc(49% - var(--navidad-scroll, 0px) * .14)}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-dea-christmas] {--navidad-scroll:0px!important}
+}

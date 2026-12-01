@@ -98,3 +98,12 @@
 #dea-radio .dr-invite p{font-size:11px;line-height:1.4}
 #dea-radio .dr-dock{border-radius:0 0 13px 13px}
 @media(max-width:600px){#dea-radio .dr-invite{gap:9px}#dea-radio .dr-invite>img{width:78px;height:82px;object-position:35% center}#dea-radio .dr-invite strong{font-size:14px}#dea-radio .dr-invite p{font-size:10px}#dea-radio .dr-invite span{font-size:8px}}
+
+/* Keep the compact player in reach while the document scrolls. */
+#dea-radio {
+  position:sticky!important;
+  top:env(safe-area-inset-top, 0px)!important;
+  scroll-margin-top:env(safe-area-inset-top, 0px);
+}
+#dea-radio .dr-invite {display:none}
+#dea-radio .dr-dock {border-radius:13px}

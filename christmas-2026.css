@@ -227,3 +227,20 @@ html[data-dea-christmas] body {
 @media(prefers-reduced-motion:reduce) {
   [data-dea-christmas] {--navidad-scroll:0px!important}
 }
+
+/* Give the sleigh its own paint order above the site menu. */
+.navidad-effects {z-index:auto}
+.navidad-effects :is(.navidad-flake,.navidad-train) {z-index:18}
+.navidad-effects .navidad-sleigh {
+  z-index:51;
+  top:max(88px,calc(env(safe-area-inset-top, 0px) + 72px));
+  animation:navidad-sleigh-cross 60s 23s linear infinite;
+}
+#dea-radio:has(.dr-dropdown:not([hidden]),.dr-overlay:not([hidden])) {z-index:52!important}
+@keyframes navidad-sleigh-cross {
+  0% {transform:translateX(-140%)}
+  20%,100% {transform:translateX(calc(100vw + 90px))}
+}
+@media(max-width:800px) {
+  .navidad-effects .navidad-sleigh {top:max(115px,calc(env(safe-area-inset-top, 0px) + 100px))}
+}

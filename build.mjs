@@ -92,7 +92,7 @@ if(!maintenance.enabled){
  for(const name of ['christmas-2026.css','christmas-2026.js'])await copyFile(name,join('dist',name));
  await writeFile(join('dist','christmas-config.js'),'globalThis.DEA_NAVIDAD='+JSON.stringify(config)+';');
  await cp(join('assets','navidad'),join('dist','assets','navidad'),{recursive:true});
- const tags='<link rel="stylesheet" href="/christmas-2026.css?v=3.7"><script src="/christmas-config.js" defer></script><script type="module" src="/christmas-2026.js?v=3.7"></script>';
+ const tags='<link rel="stylesheet" href="/christmas-2026.css?v=3.8"><script src="/christmas-config.js" defer></script><script type="module" src="/christmas-2026.js?v=3.8"></script>';
  for(const file of ['index.html',...seoDirs.map(dir=>join(dir,'index.html'))]){
   const path=join('dist',file);
   const html=await readFile(path,'utf8');

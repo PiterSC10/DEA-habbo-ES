@@ -42,10 +42,28 @@ fireworks.append(...Array.from({length:16},(_,i) => {
   return spark;
 }));
 
+const cardScenes = new Set([
+  'publico','agencia','founders','sala','noticias','como-unirse','como-trabajar',
+  'jerarquia','nominas','placas','compra-rangos','departamentos','banderines',
+  'normativa','cafeteria','musica','faq','calculadora'
+]);
+const flight = make('div','navidad-flight');
+flight.setAttribute('aria-hidden','true');
+const sleigh = art('trineo','navidad-fly navidad-sleigh');
+flight.append(sleigh);
+let snowTimer;
+
 function decorate() {
   const layer = make('div','navidad-effects');
   layer.setAttribute('aria-hidden','true');
-  layer.append(art('trineo','navidad-fly navidad-sleigh'));
+  const extraSnow = make('div','navidad-extra-snow');
+  const intensify = () => {
+    layer.classList.add('navidad-snow-boost');
+    clearTimeout(snowTimer);
+    snowTimer = setTimeout(()=>layer.classList.remove('navidad-snow-boost'),12500);
+  };
+  sleigh.onanimationstart = intensify;
+  sleigh.onanimationiteration = intensify;
   const train = make('div','navidad-fly navidad-train');
   const wheel = art('rueda','navidad-wheel');
   train.append(art('tren'),...Array.from({length:5},(_,i)=>{
@@ -53,15 +71,16 @@ function decorate() {
     puff.style.setProperty('--puff-delay',(-i*.38)+'s');
     return puff;
   }),wheel);
-  layer.append(train);
-  for (let i=0;i<38;i++) {
+  flight.append(train);
+  for (let i=0;i<62;i++) {
     const near = i%4===0;
     const flake = make('i','navidad-flake'+(near?' navidad-flake-near':''));
     for (const [name,value] of Object.entries({x:(i*37.19)%100+'%',time:(near?5+i%5:11+i%13)+'s',delay:(-i*.81)+'s',size:(near?4+i%3:2+i%2)+'px',drift:(i%2 ? 52 : -42)+'px',alpha:(.28+i%6*.12)})) {
       flake.style.setProperty('--'+name,value);
     }
-    layer.append(flake);
+    (i<38 ? layer : extraSnow).append(flake);
   }
+  layer.append(extraSnow);
   document.body.append(layer);
   return layer;
 }
@@ -170,16 +189,23 @@ function invite(today) {
   try { localStorage.setItem('dea-navidad-v3-bienvenida-radio','1'); } catch {}
 }
 
-function placeSleigh() {
+function mountChristmasArt() {
   const header = document.querySelector('.topbar, .dea-entry-header');
-  const radio = document.getElementById('dea-radio');
-  const bar = header?.getBoundingClientRect();
-  const dock = radio?.getBoundingClientRect();
-  const top = Math.max(12,(dock?.bottom || 0)+4);
-  const headerAboveRadio = bar && dock && dock.top > 12 && bar.bottom <= dock.top;
-  const safeTop = headerAboveRadio ? 12 : top;
-  const position = bar && bar.bottom > safeTop ? Math.max(safeTop,bar.top+4) : top;
-  root.style.setProperty('--navidad-sleigh-top',position+'px');
+  if (header && header.previousElementSibling !== flight) header.before(flight);
+  for (const card of document.querySelectorAll('.dea-premium-card[data-premium-section]')) {
+    const key = card.dataset.premiumSection;
+    const frame = card.querySelector('.dea-premium-card-art');
+    if (!cardScenes.has(key) || !frame || frame.querySelector('.navidad-card-scene')) continue;
+    const image = make('img','navidad-card-scene');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 512;
+    image.height = 288;
+    image.onload = () => frame.classList.add('navidad-card-ready');
+    image.src = path+'tarjetas/'+key+'.webp';
+    frame.append(image);
+  }
 }
 function update() {
   const now = Date.now();
@@ -198,6 +224,9 @@ function update() {
   if (!on) {
     welcomeReady();
     scene?.remove();
+    flight.remove();
+    flight.querySelector('.navidad-train')?.remove();
+    clearTimeout(snowTimer);
     scene = null;
     title?.remove();
     greeting?.remove();
@@ -206,7 +235,7 @@ function update() {
     delete root.dataset.navidadDate;
   } else {
     if (!scene) scene = decorate();
-    placeSleigh();
+    mountChristmasArt();
     const target = landing?.querySelector('.dea-premium-hero-copy') || directory;
     if (target && title?.parentNode !== target) {
       title = banner(Boolean(landing));
@@ -251,8 +280,6 @@ function queueLandscape(event) {
   scrollFrame = requestAnimationFrame(()=>{
     scrollFrame = 0;
     root.style.setProperty('--navidad-scroll', Math.min(110,offset*.14)+'px');
-    placeSleigh();
   });
 }
 window.addEventListener('scroll',queueLandscape,{capture:true,passive:true});
-window.addEventListener('resize',()=>{ if (scene) placeSleigh(); },{passive:true});

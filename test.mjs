@@ -603,13 +603,13 @@ test('Cuba utiliza UTC-4 en invierno según IANA 2026f',()=>{const value=runInNe
 test('Altas confirmadas aparecen en ambos árboles sin datos privados',async()=>{
  const publicPage=page('publico/founders');
  const staticPage=await readFile(new URL('./founders/index.html',import.meta.url),'utf8');
- for(const [nick,rank] of [['MARTINGARRIX41','Líder en Formación'],['kevinAndres','Secretario Base'],['Jinn,','Delegado Dir. Cadetes'],['Keviinn.','Coordinador I']]){
+ for(const [nick,rank] of [['MARTINGARRIX41','Líder en Formación'],['kevinAndres','Secretario Base'],['Jinn,','Delegado Dir. Cadetes'],['Keviinn.','Coordinador I'],['elartifex','Director de Cadetes']]){
   for(const view of [publicPage,staticPage]){assert.ok(view.includes(nick),nick);assert.ok(view.includes(rank),rank);assert.equal((view.match(new RegExp('<strong>'+nick.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</strong>','g'))||[]).length,1,nick+' duplicado');}
  }
  for(const view of [publicPage,staticPage])assert.doesNotMatch(view,/discord_id|aprobado_por_discord_id|\b\d{17,20}\b/);
  for(const view of [publicPage,staticPage]){
-  assert.doesNotMatch(view,/Catalina\.x12|elartifex|Larisa\.malarisa/);
-  assert.equal((view.match(/<strong>Sin titular confirmado<\/strong>/g)||[]).length,11);
+  assert.doesNotMatch(view,/Catalina\.x12|Larisa\.malarisa/);
+  assert.equal((view.match(/<strong>Sin titular confirmado<\/strong>/g)||[]).length,10);
  }
 });
 

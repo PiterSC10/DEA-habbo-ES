@@ -30,7 +30,7 @@ const DEA_PUBLIC_STAFF=Object.freeze([
  {"cat":"R8","rank":"Secretario Base","name":"kevinAndres","habbo":"kevinAndres","signature":"KVN"},
  {"cat":"R7","rank":"Delegada · LS2","name":"Namelessinferno","habbo":"Namelessinferno","signature":"666"},
  {"cat":"R7","rank":"Delegado Dir. Cadetes","name":"Jinn,","habbo":"Jinn,","signature":"JIN"},
- {"cat":"R6","rank":"Director de Cadetes","name":null},
+ {"cat":"R6","rank":"Director de Cadetes","name":"elartifex","habbo":"elartifex"},
  {"cat":"R6","rank":"Director de Agentes","name":null},
  {"cat":"R6","rank":"Director de Cuerpo Élite","name":null},
  {"cat":"R6","rank":"Director de Logística","name":null},

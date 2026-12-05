@@ -23,7 +23,7 @@ await copyFile(join('assets','dea','mantoj92-avatar.svg'),join('dist','assets','
 await copyFile(join('assets','dea','sala-completa.webp'),join('dist','assets','dea','sala-completa.webp'));
 await copyFile(join('assets','dea','manager-fr4nn23.png'),join('dist','assets','dea','manager-fr4nn23.png'));
 await copyFile(join('assets','dea','promo-sala.webp'),join('dist','assets','dea','promo-sala.webp'));
-for(const name of ['launch-sala.svg','launch-noticias.svg'])await copyFile(join('assets','dea',name),join('dist','assets','dea',name));
+for(const name of ['launch-sala.svg','launch-noticias.svg','martingarrix41-miembro-del-mes.webp'])await copyFile(join('assets','dea',name),join('dist','assets','dea',name));
 console.log('Insignias DEA y avatar XPE_34 incluidos en dist/assets/dea/.');
 
 for(const name of ['premium-reception','premium-control'])for(const suffix of ['','-mobile'])await copyFile(join('assets','dea',name+suffix+'.webp'),join('dist','assets','dea',name+suffix+'.webp'));
@@ -76,19 +76,23 @@ for (const width of [768, 1536]) {
 // Interruptor de mantenimiento controlado mediante GitHub. No hay botón público ni rutas de administración expuestas.
 const maintenance=JSON.parse(await readFile('maintenance-mode.json','utf8'));
 if(typeof maintenance.enabled!=='boolean')throw Error('maintenance-mode.json: enabled debe ser booleano');
-if(maintenance.enabled){
+const christmasPreview = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'navidad/v3-premium-sincronizada';
+if(maintenance.enabled && !christmasPreview){
  // Sustituir solo las páginas públicas; conservar APIs, ficheros de producción y accesos técnicos.
  await copyFile('mantenimiento.html',join('dist','index.html'));
  for(const dir of seoDirs)await copyFile('mantenimiento.html',join('dist',dir,'index.html'));
  console.log('MODO MANTENIMIENTO DEA ACTIVADO: portada y páginas de contenido públicas sustituidas.');
+}else if(christmasPreview){
+ console.log('Vista previa de Navidad V3 Premium.');
 }else{
  console.log('MODO MANTENIMIENTO DEA DESACTIVADO: web normal publicada; pantalla preparada en /mantenimiento.html.');
 }
 
 // Public campaign; the source theme stays independent of the portal.
-if(!maintenance.enabled){
+if(!maintenance.enabled || christmasPreview){
  const config=JSON.parse(await readFile('christmas-2026.json','utf8'));
  if(typeof config.enabled!=='boolean')throw Error('christmas-2026.json: enabled debe ser booleano');
+ if(christmasPreview)config.force=true;
  for(const name of ['christmas-2026.css','christmas-2026.js'])await copyFile(name,join('dist',name));
  await writeFile(join('dist','christmas-config.js'),'globalThis.DEA_NAVIDAD='+JSON.stringify(config)+';');
  await cp(join('assets','navidad'),join('dist','assets','navidad'),{recursive:true});

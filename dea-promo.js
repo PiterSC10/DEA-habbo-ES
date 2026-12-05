@@ -25,7 +25,7 @@
 <span class="dea-promo-kicker">✦ BIENVENIDO A DEA · RECONOCIMIENTO MENSUAL ✦</span>
 <h2>¡FELICIDADES, <span>MARTINGARRIX41!</span></h2>
 <a class="dea-danisol-popup-flyer" href="#/publico/noticias" aria-label="Abrir en DEA Confidencial el expediente de MARTINGARRIX41 [AAA], Miembro del Mes">
-<img src="https://www.habbo.es/habbo-imaging/avatarimage?user=MARTINGARRIX41&amp;size=l&amp;direction=2&amp;head_direction=2" alt="Avatar de MARTINGARRIX41, Líder en Formación [AAA]" width="128" height="220" style="object-fit:contain;max-height:220px;background:radial-gradient(ellipse,#d8b15a,#10243c)"></a>
+<img class="dea-monthly-poster" src="/assets/dea/martingarrix41-miembro-del-mes.webp" alt="Cartel de MARTINGARRIX41 [AAA], Líder en Formación y Miembro del Mes de DEA, con su avatar Habbo actualizado" width="1200" height="1097" decoding="async"></a>
 <div class="dea-danisol-popup-copy">
 <strong>🏆 MIEMBRO DEL MES · [AAA]</strong>
 <p>DEA reconoce tu <b>destacada participación</b> y el compromiso demostrado durante el mes. Tu esfuerzo, dedicación y apoyo son parte importante del crecimiento de la agencia.</p>

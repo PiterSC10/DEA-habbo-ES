@@ -98,7 +98,7 @@
 #dea-promo .dea-danisol-popup .dea-welcome-body h2{font-size:clamp(24px,4vw,33px);margin:8px 0 14px;letter-spacing:.02em;line-height:1.1}
 #dea-promo .dea-danisol-popup-flyer{display:block;width:min(100%,400px);margin:0 auto;border:2px solid #e2b463;border-radius:12px;overflow:hidden;background:#04112a;box-shadow:0 8px 27px #0009,0 0 20px #dcae5c38;transition:transform .15s}
 #dea-promo .dea-danisol-popup-flyer:hover{transform:translateY(-2px)}
-#dea-promo .dea-danisol-popup-flyer img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+#dea-promo .dea-danisol-popup-flyer img{display:block;width:100%;height:auto;object-fit:contain}
 #dea-promo .dea-danisol-popup-copy{max-width:475px;margin:16px auto 13px;text-align:center}
 #dea-promo .dea-danisol-popup-copy>strong{display:block;color:#ffe0a2;font-size:clamp(14px,2.4vw,19px);font-weight:900;letter-spacing:.05em}
 #dea-promo .dea-danisol-popup-copy p{color:#edf4fd;font-size:13px;line-height:1.62;margin:11px 0}

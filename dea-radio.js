@@ -118,6 +118,16 @@ root.addEventListener('dea:show-christmas-stations', () => {
  first?.focus({preventScroll:true});
  (first || picker).scrollIntoView({block:'nearest'});
 });
+let christmasEntryPlayed = false;
+document.addEventListener('click', event => {
+ if (christmasEntryPlayed || !document.documentElement.hasAttribute('data-dea-christmas') ||
+     !event.target.closest('.dea-entry-hero .dea-premium-primary[href="#/publico"]') ||
+     event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+     playing || request !== 0) return;
+ christmasEntryPlayed = true;
+ audio.volume = .35;
+ choose(0);
+}, {capture:true});
 function stop(){request++;audio.pause();playing=false;paint()}
 async function play(){const id=++request;const stream=stations[selected][2];if(audio.getAttribute('src')!==stream){audio.src=stream;audio.load()}status.textContent='Conectando con '+stations[selected][0]+'…';try{await audio.play();if(id!==request)return;playing=true;status.textContent='Escuchando '+stations[selected][0]}catch(e){if(id!==request)return;playing=false;status.textContent='La señal no está disponible. Prueba otra emisora.'}paint()}
 function choose(i){if(!Number.isInteger(i)||i<0||i>=stations.length)return;stop();selected=i;audio.removeAttribute('src');audio.load();closeDropdown();paint();status.textContent='Seleccionada '+stations[i][0];void play()}

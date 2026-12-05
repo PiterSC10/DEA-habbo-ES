@@ -314,3 +314,37 @@ html:not([data-dea-christmas]) .dea-premium-card-art > .navidad-card-scene {disp
 @media(prefers-reduced-motion:reduce) {
   .navidad-flight {display:none}
 }
+
+.navidad-garland{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-around;align-items:flex-start;height:16px;border-top:2px solid #736332;pointer-events:none}
+.navidad-garland i{width:7px;height:10px;border-radius:35% 35% 50% 50%;background:#ffcf74;opacity:.38;animation:navidad-lamp 60s var(--delay) linear infinite}
+.navidad-garland i:nth-child(3n+2){background:#ff7760}
+.navidad-garland i:nth-child(3n){background:#91f5b1}
+@keyframes navidad-lamp{
+  0%,6%,25%,100%{opacity:.38;box-shadow:none}
+  8%,18%{opacity:1;box-shadow:0 0 8px 3px #ffd980a3}
+}
+.navidad-flight .navidad-train{display:flex;align-items:end;width:clamp(340px,43vw,555px)}
+.navidad-engine,.navidad-extra-wagon{position:relative}
+.navidad-engine{width:80%}
+.navidad-extra-wagon{width:20%;aspect-ratio:265/353;background:url('/assets/navidad/tren.webp') left bottom / 400% 100% no-repeat}
+.navidad-extra-wagon span{position:absolute;inset:61% 7% auto;background:#48201a;color:#fff4bb;border:1px solid #edc57a;border-radius:3px;text-align:center;font-size:clamp(6px,1vw,11px);font-weight:900;line-height:1.4;white-space:nowrap;box-shadow:0 0 9px #ffbd5790}
+.navidad-wagon-star{position:absolute;left:45%;top:43%;color:#fff1b1;text-shadow:0 0 7px #ffcf69}
+.navidad-train .navidad-wheel{left:calc(var(--wheel-x) - var(--wheel-size) / 2);top:var(--wheel-y);width:var(--wheel-size);translate:0 -50%}
+.navidad-headlight{position:absolute;left:92.8%;top:29%;width:7%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#fff6c49c,transparent 71%)}
+.navidad-tree-star{position:absolute;left:8%;bottom:clamp(56px,11vw,122px);color:#fff3af;opacity:.48;text-shadow:0 0 8px #f4be49;pointer-events:none;animation:navidad-tree-light 60s 14s linear infinite}
+@keyframes navidad-tree-light{0%,7%,20%,100%{opacity:.48}10%,15%{opacity:1;text-shadow:0 0 18px #ffcd53}}
+.navidad-snow-boost .navidad-extra-snow .navidad-flake:nth-child(3n){background:#fff0ac;box-shadow:0 0 6px #ffc957}
+.navidad-secret-gift{position:relative;z-index:2;max-width:19rem;margin:10px auto 0;color:#ffedb9}
+.navidad-secret-gift summary{display:flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.navidad-secret-gift summary img{width:30px;height:auto}
+.navidad-secret-gift a{color:inherit;text-decoration:underline}
+[data-navidad-hidden] :is(.navidad-garland i,.navidad-tree-star){animation-play-state:paused}
+@media(max-width:680px){
+  .navidad-flight .navidad-train{width:clamp(310px,81vw,370px)}
+  .navidad-garland i:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .navidad-flight{display:block;height:16px}
+  .navidad-flight .navidad-fly{display:none}
+  .navidad-garland i,.navidad-tree-star{animation:none}
+}

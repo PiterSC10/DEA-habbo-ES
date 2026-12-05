@@ -50,7 +50,13 @@ const cardScenes = new Set([
 const flight = make('div','navidad-flight');
 flight.setAttribute('aria-hidden','true');
 const sleigh = art('trineo','navidad-fly navidad-sleigh');
-flight.append(sleigh);
+const bulbs = make('div','navidad-garland');
+for (let i=0;i<24;i++) {
+  const bulb = make('i','');
+  bulb.style.setProperty('--delay',i*.36+'s');
+  bulbs.append(bulb);
+}
+flight.append(bulbs,sleigh);
 let snowTimer;
 
 function decorate() {
@@ -65,13 +71,29 @@ function decorate() {
   sleigh.onanimationstart = intensify;
   sleigh.onanimationiteration = intensify;
   const train = make('div','navidad-fly navidad-train');
-  const wheel = art('rueda','navidad-wheel');
-  train.append(art('tren'),...Array.from({length:5},(_,i)=>{
+  const engine = make('div','navidad-engine');
+  engine.append(art('tren'),make('i','navidad-headlight'));
+  for (const [x,y,size] of [[7,82,5],[19,82,5],[33,82,5],[44,82,5],[57,82,5],[65.4,78,7],[75.2,78,7],[83,85,3.8],[88,85,3.8]]) {
+    const wheel = art('rueda','navidad-wheel');
+    for (const [key,value] of Object.entries({x,y,size})) wheel.style.setProperty('--wheel-'+key,value+'%');
+    engine.append(wheel);
+  }
+  engine.append(...Array.from({length:5},(_,i)=>{
     const puff = make('i','navidad-steam');
     puff.style.setProperty('--puff-delay',(-i*.38)+'s');
     return puff;
-  }),wheel);
-  flight.append(train);
+  }));
+  const wagon = make('div','navidad-extra-wagon');
+  wagon.append(make('i','navidad-wagon-star','✦'),make('span','','FELIZ NAVIDAD'));
+  for (const x of [27,76]) {
+    const wheel = art('rueda','navidad-wheel');
+    wheel.style.setProperty('--wheel-x',x+'%');
+    wheel.style.setProperty('--wheel-y','82%');
+    wheel.style.setProperty('--wheel-size','19%');
+    wagon.append(wheel);
+  }
+  train.append(wagon,engine);
+  flight.append(train,bulbs);
   for (let i=0;i<62;i++) {
     const near = i%4===0;
     const flake = make('i','navidad-flake'+(near?' navidad-flake-near':''));
@@ -106,6 +128,18 @@ function banner(landing) {
   sign.append(art('escudo','navidad-shield'),heading,art('campanas','navidad-bells'),art('lazo','navidad-bow'));
   hero.append(sign,make('p','','La magia de la Navidad llega a nuestra agencia.'));
   if (landing) hero.append(make('p','navidad-greeting-copy','¡Felices fiestas de parte de todo el equipo DEA!'));
+  hero.append(make('i','navidad-tree-star','✦'));
+  hero.lastElementChild.setAttribute('aria-hidden','true');
+  if (landing) {
+    const gift = make('details','navidad-secret-gift');
+    const label = make('summary','','Abrir regalo de Navidad');
+    label.prepend(art('regalo'));
+    const message = make('p','','¡Felices fiestas de parte del equipo DEA!');
+    const news = make('a','','Ver DEA Confidencial');
+    news.href = '#/publico/noticias';
+    gift.append(label,message,news);
+    hero.append(gift);
+  }
   hero.append(art('arbol','navidad-tree'),art('muneco','navidad-snowman'),art('regalo','navidad-present'),art('farola','navidad-lantern'));
   return hero;
 }

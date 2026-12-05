@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publicidad y patrocinios en Agencia Oficial DEA. Consulta formatos, packs y tarifas para campañas de 30 días.">
+  <meta name="robots" content="noindex,follow">
+  <title>Publicidad y patrocinios | DEA Advertising</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/dea-advertising.css">
+  <script src="/dea-advertising.js" defer></script>
+</head>
+<body class="dea-ad-page">
+<header class="dea-ad-page-header">
+  <a href="/"><img src="/logo-dea-es.png" width="48" height="48" alt=""> Agencia Oficial DEA</a>
+</header>
+<main data-ad-catalog>
+  <section class="dea-ad-intro" aria-labelledby="ad-title">
+    <p>DEA ADVERTISING</p>
+    <h1 id="ad-title">Publicidad y patrocinios</h1>
+    <p>Tu marca. Nuestra comunidad. Más visibilidad.</p>
+    <p>Agencia Oficial DEA es una comunidad independiente de gaming en español con eventos, guías, noticias y radio. Los espacios se ofrecen por periodos de 30 días.</p>
+    <a class="dea-ad-button" href="#espacios">Consultar disponibilidad</a>
+    <a class="dea-ad-contact" href="#solicitud">Solicitar patrocinio</a>
+  </section>
+  <section id="espacios" aria-labelledby="ad-spaces-title">
+    <h2 id="ad-spaces-title">Espacios publicitarios</h2>
+    <p>El Departamento Web confirma por correo la disponibilidad y el precio final con los impuestos aplicables antes de formalizar la contratación.</p>
+    <div class="dea-ad-grid" data-ad-spaces></div>
+  </section>
+  <section aria-labelledby="ad-packs-title">
+    <h2 id="ad-packs-title">Packs de 30 días</h2>
+    <div class="dea-ad-grid dea-ad-packs" data-ad-packs></div>
+  </section>
+  <section aria-labelledby="ad-faq-title">
+    <h2 id="ad-faq-title">Preguntas frecuentes</h2>
+    <details><summary>¿Cómo se aprueba una campaña?</summary><p>El Departamento Web confirma el espacio y revisa la creatividad y la URL de destino. La contratación se formaliza después de esa revisión.</p></details>
+    <details><summary>¿Qué anuncios se aceptan?</summary><p>Revisamos propuestas aptas para una comunidad de gaming. Se excluyen apuestas, contenido para adultos, publicidad engañosa, estafas, software malicioso y destinos ilegales.</p></details>
+    <details><summary>¿Cómo se muestra en móvil?</summary><p>Los formatos horizontales se adaptan al ancho disponible. Las vallas laterales se muestran en escritorio cuando el espacio de pantalla lo permite.</p></details>
+    <details><summary>¿La campaña se renueva?</summary><p>Cada periodo se tramita mediante una nueva solicitud.</p></details>
+  </section>
+  <section id="solicitud" aria-labelledby="ad-request-title">
+    <h2 id="ad-request-title">Solicita tu campaña</h2>
+    <p>El formulario prepara un borrador con tus datos. Puedes adjuntar la creatividad al correo antes de enviarlo.</p>
+    <form class="dea-ad-form">
+      <label>Nombre <input name="nombre" autocomplete="name" maxlength="100" required></label>
+      <label>Empresa o proyecto <input name="empresa" autocomplete="organization" maxlength="100" required></label>
+      <label>Correo electrónico <input name="correo" type="email" autocomplete="email" maxlength="150" required></label>
+      <label>Página web <input name="web" type="url" pattern="https?://.+" maxlength="200"></label>
+      <label>Espacio o pack <select name="espacio" required><option value="">Selecciona un espacio</option></select></label>
+      <label>Duración <input value="30 días" readonly></label>
+      <label>Presupuesto en euros <input name="presupuesto" type="number" min="0" max="100000" step="1"></label>
+      <label>URL de destino <input name="destino" type="url" pattern="https?://.+" maxlength="200"></label>
+      <label class="dea-ad-form-wide">Observaciones <textarea name="observaciones" rows="3" maxlength="400"></textarea></label>
+      <div class="dea-ad-form-wide"><label class="dea-ad-check"><input type="checkbox" required> He leído la política de privacidad.</label> <a href="/privacidad/">Consultar política de privacidad</a></div>
+      <div class="dea-ad-form-wide"><button class="dea-ad-button" type="submit" disabled>Preparar correo</button></div>
+      <p class="dea-ad-form-wide" role="status"></p>
+    </form>
+    <a class="dea-ad-contact" href="mailto:deahabbo.dptweb@gmail.com">Contactar con el Departamento Web</a>
+  </section>
+</main>
+<footer class="dea-ad-page-footer">
+  <p>DEA Advertising · Departamento de Diseño y Desarrollo Web</p>
+  <p>Agencia Oficial DEA es una comunidad independiente de fans de Habbo Hotel.</p>
+  <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a>
+</footer>
+</body>
+</html>

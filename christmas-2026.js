@@ -128,21 +128,31 @@ function banner(landing) {
   sign.append(art('escudo','navidad-shield'),heading,art('campanas','navidad-bells'),art('lazo','navidad-bow'));
   hero.append(sign,make('p','','La magia de la Navidad llega a nuestra agencia.'));
   if (landing) hero.append(make('p','navidad-greeting-copy','¡Felices fiestas de parte de todo el equipo DEA!'));
-  hero.append(make('i','navidad-tree-star','✦'));
-  hero.lastElementChild.setAttribute('aria-hidden','true');
-  if (landing) {
-    const gift = make('details','navidad-secret-gift');
-    const label = make('summary','','Abrir regalo de Navidad');
-    label.prepend(art('regalo'));
-    const message = make('p','','¡Felices fiestas de parte del equipo DEA!');
-    const news = make('a','','Ver DEA Confidencial');
-    news.href = '#/publico/noticias';
-    gift.append(label,message,news);
-    hero.append(gift);
-  }
-  hero.append(art('arbol','navidad-tree'),art('muneco','navidad-snowman'),art('regalo','navidad-present'),art('farola','navidad-lantern'));
+  const tree = make('div','navidad-tree-wrap');
+  tree.setAttribute('aria-hidden','true');
+  tree.append(art('arbol','navidad-tree'),make('i','navidad-tree-star','✦'));
+  const lights = [
+    [48,24],[39,35],[57,38],[47,45],[34,49],[62,52],[41,58],
+    [54,61],[28,65],[68,67],[35,75],[50,76],[63,78],[73,82]
+  ];
+  lights.forEach(([x,y],i) => {
+    const bulb = make('i','navidad-tree-bulb');
+    bulb.style.left = x+'%';
+    bulb.style.top = y+'%';
+    bulb.style.animationDelay = -(i*.53)+'s';
+    tree.append(bulb);
+  });
+  hero.append(tree,art('muneco','navidad-snowman'),art('regalo','navidad-present'),art('farola','navidad-lantern'));
   return hero;
 }
+
+const gift = make('details','navidad-secret-gift');
+const giftLabel = make('summary','','Abrir regalo de Navidad');
+giftLabel.prepend(art('regalo'));
+const giftMessage = make('p','','¡Felices fiestas de parte del equipo DEA!');
+const giftNews = make('a','','Ver DEA Confidencial');
+giftNews.href = '#/publico/noticias';
+gift.append(giftLabel,giftMessage,giftNews);
 
 function time(now,today) {
   const next = events.find(event => midnight(event.target) > now);
@@ -263,6 +273,7 @@ function update() {
     clearTimeout(snowTimer);
     scene = null;
     title?.remove();
+    gift.remove();
     greeting?.remove();
     countdown?.el.remove();
     popup?.remove();
@@ -273,7 +284,9 @@ function update() {
     const target = landing?.querySelector('.dea-premium-hero-copy') || directory;
     if (target && title?.parentNode !== target) {
       title = banner(Boolean(landing));
-      target.prepend(title);
+      target.prepend(gift,title);
+    } else if (!target) {
+      gift.remove();
     }
     const host = landing || directory || document.querySelector('main') || footer || document.body;
     if (countdown.el.parentNode !== host) host.prepend(countdown.el,greeting);

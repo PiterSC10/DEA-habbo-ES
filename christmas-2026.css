@@ -348,3 +348,21 @@ html:not([data-dea-christmas]) .dea-premium-card-art > .navidad-card-scene {disp
   .navidad-flight .navidad-fly{display:none}
   .navidad-garland i,.navidad-tree-star{animation:none}
 }
+
+.navidad-banner .navidad-tree-wrap{position:absolute;left:0;bottom:0;width:min(23%,178px);aspect-ratio:175/219;pointer-events:none}
+.navidad-tree-wrap .navidad-tree{display:block;width:100%;height:auto;animation:none}
+.navidad-tree-wrap .navidad-tree-star{left:50%;top:2%;bottom:auto;z-index:1;transform:translate(-50%,-30%)}
+.navidad-tree-bulb{position:absolute;translate:-50% -50%;width:clamp(3px,.5vw,7px);aspect-ratio:1;border-radius:50%;color:#ffe28c;background:currentColor;box-shadow:0 0 7px 2px currentColor;animation:navidad-tree-twinkle 2.8s ease-in-out infinite}
+.navidad-tree-bulb:nth-of-type(3n){color:#ff7376}
+.navidad-tree-bulb:nth-of-type(3n+1){color:#8cffac}
+@keyframes navidad-tree-twinkle{0%,100%{opacity:.22;scale:.75}45%,62%{opacity:1;scale:1.13}}
+[data-navidad-hidden] .navidad-tree-bulb{animation-play-state:paused}
+
+.navidad-secret-gift{width:max-content;max-width:100%;margin:0 auto 10px;text-align:center}
+.navidad-secret-gift summary{width:100%;list-style:none;padding:6px 14px;border:1px solid #ffdc80;border-radius:12px;background:#741e2f;color:#fff4d3;font-weight:800;box-shadow:0 0 14px #fbc75865}
+.navidad-secret-gift summary::-webkit-details-marker{display:none}
+.navidad-secret-gift summary:hover{background:#94253b}
+.navidad-secret-gift summary img{width:32px}
+.navidad-secret-gift[open]{background:#102039;border-radius:12px;padding-bottom:10px}
+.navidad-secret-gift p{margin:8px 10px 4px}
+@media(prefers-reduced-motion:reduce){.navidad-tree-bulb{animation:none}}

@@ -28,3 +28,7 @@
   .portal-section { grid-template-columns: 1fr; }
   .portal-section > img { max-height: 115px; }
 }
+.dictionary-entry { padding-block: .4rem; }
+.dictionary-entry[hidden] { display: none; }
+.dictionary-entry dt { font-weight: 700; }
+.dictionary-entry dd { margin-inline-start: 0; }

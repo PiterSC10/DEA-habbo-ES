@@ -29,6 +29,22 @@
     panel.hidden = false;
   }
 
+  const dictionary = document.querySelector('#dictionary-query');
+  if (dictionary) {
+    const terms = [...document.querySelectorAll('.dictionary-entry')];
+    const status = document.querySelector('#dictionary-status');
+    dictionary.addEventListener('input', () => {
+      const query = normalized(dictionary.value.trim());
+      let visible = 0;
+      for (const term of terms) {
+        term.hidden = !normalized(term.textContent).includes(query);
+        if (!term.hidden) visible++;
+      }
+      status.textContent = query ? (visible ? `${visible} ${visible === 1 ? 'término' : 'términos'}` : 'Sin coincidencias.') : '';
+    });
+    document.querySelector('#dictionary-search').hidden = false;
+  }
+
   const inventory = document.querySelector('#inventory');
   if (inventory) {
     const key = 'dea-furni-inventory-v1';

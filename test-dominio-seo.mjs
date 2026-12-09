@@ -1,15 +1,24 @@
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { renderUniverse } from './universo-habbo/render.mjs';
+import { guides } from './universo-habbo/editorial.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHandler} from './api/visitas.js';
 const base='https://agenciaoficialdea.es';
 const read=p=>readFile(new URL(p,import.meta.url),'utf8');
-test('Todas las URL del sitemap tienen canónica, robots, imagen social y JSON-LD coherentes',async()=>{
+test('Todas las URL del sitemap tienen canónica, robots, imagen social y JSON-LD coherentes',async t=>{
+ const output = await mkdtemp(join(tmpdir(), 'dea-seo-'));
+ t.after(() => rm(output, { recursive: true, force: true }));
+ await mkdir(join(output, 'universo-habbo'));
+ await renderUniverse(output);
  const xml=await read('sitemap.xml');const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,21);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/',base+'/departamentos/',base+'/normativa/',base+'/calculadora/',base+'/confidencial/',base+'/comandos-dea/',base+'/evento-lava/',base+'/actividad-dea/',base+'/universo-habbo/',base+'/habbo-principiantes/',base+'/seguridad-habbo/',base+'/coleccionismo-habbo/',base+'/agencias-habbo-guia/',base+'/horarios-habbo/',base+'/formacion-dea/',base+'/diccionario-habbo/',base+'/creditos-habbo/']);
+ assert.equal(urls.length,21 + guides.length);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/',base+'/departamentos/',base+'/normativa/',base+'/calculadora/',base+'/confidencial/',base+'/comandos-dea/',base+'/evento-lava/',base+'/actividad-dea/',base+'/universo-habbo/',base+'/habbo-principiantes/',base+'/seguridad-habbo/',base+'/coleccionismo-habbo/',base+'/agencias-habbo-guia/',base+'/horarios-habbo/',base+'/formacion-dea/',base+'/diccionario-habbo/',base+'/creditos-habbo/', ...guides.map(([slug]) => base+'/universo-habbo/'+slug+'/')]);
  for(const url of urls){
   assert.equal(new URL(url).origin,base);assert.ok(!url.includes('#'));assert.ok(!/founder-|webapp|api\//.test(url));
-  const path=new URL(url).pathname;const html=await read(path==='/'?'index.html':path.slice(1)+'index.html');
+  const path=new URL(url).pathname;const html=path.startsWith('/universo-habbo/') ? await readFile(join(output, path, 'index.html'), 'utf8') : await read(path==='/'?'index.html':path.slice(1)+'index.html');
   assert.ok(html.includes(`rel="canonical" href="${url}"`),url);
   assert.match(html,/<meta name="robots" content="index,follow/);
   assert.ok(html.includes(`property="og:url" content="${url}"`),url);

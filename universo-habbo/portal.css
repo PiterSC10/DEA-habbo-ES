@@ -1,0 +1,30 @@
+.portal-search, .portal-article { margin-block: 18px; }
+.portal-search input, .seo-panel form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .65rem;
+  margin-top: .35rem;
+  color: #f5faff;
+  background: #081b30;
+  border: 1px solid #6c89a5;
+  border-radius: .45rem;
+}
+.portal-section {
+  display: grid;
+  grid-template-columns: minmax(100px, 170px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.portal-section > img { width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; border-radius: 12px; }
+.portal-section .seo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 0; }
+.portal-card a, .portal-article a { color: #f3d9a7; text-decoration: underline; text-underline-offset: .2em; }
+.portal-article > section + section { margin-top: 1.5rem; }
+.seo-panel form { display: grid; gap: .8rem; max-width: 38rem; }
+.seo-panel button { width: fit-content; padding: .6rem .8rem; border-radius: .5rem; border: 0; background: #e7c88b; color: #081b30; cursor: pointer; }
+.portal-card[hidden], .portal-category[hidden], .portal-search[hidden] { display: none; }
+#event-program { display: block; white-space: pre-wrap; margin-top: .75rem; }
+@media (max-width: 580px) {
+  .portal-section { grid-template-columns: 1fr; }
+  .portal-section > img { max-height: 115px; }
+}

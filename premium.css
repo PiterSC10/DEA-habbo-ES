@@ -440,3 +440,24 @@
  .dea-afternoon-news .dea-afternoon-statrow strong{font-size:24px}
  .dea-afternoon-news .dea-afternoon-statrow span{font-size:8px}
 }
+
+.dea-home-editorial {
+  margin: 20px auto;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #6c6045;
+  border-radius: 16px;
+  background: #102b47;
+  color: #eef5fb;
+}
+.dea-home-editorial h2 { margin: 0 0 6px; color: #efd39a; }
+.dea-home-editorial p { margin: 0 0 12px; }
+.dea-home-editorial nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.dea-home-editorial a {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #7d8fa2;
+  border-radius: 8px;
+  color: #fff3da;
+  text-decoration: underline;
+}
+.dea-home-editorial a:focus-visible { outline: 2px solid #fff3da; outline-offset: 3px; }

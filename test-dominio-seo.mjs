@@ -6,22 +6,22 @@ const base='https://agenciaoficialdea.es';
 const read=p=>readFile(new URL(p,import.meta.url),'utf8');
 test('Todas las URL del sitemap tienen canónica, robots, imagen social y JSON-LD coherentes',async()=>{
  const xml=await read('sitemap.xml');const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,5);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/']);
+ assert.equal(urls.length,8);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/',base+'/departamentos/',base+'/normativa/',base+'/calculadora/']);
  for(const url of urls){
   assert.equal(new URL(url).origin,base);assert.ok(!url.includes('#'));assert.ok(!/founder-|webapp|api\//.test(url));
   const path=new URL(url).pathname;const html=await read(path==='/'?'index.html':path.slice(1)+'index.html');
   assert.ok(html.includes(`rel="canonical" href="${url}"`),url);
   assert.match(html,/<meta name="robots" content="index,follow/);
   assert.ok(html.includes(`property="og:url" content="${url}"`),url);
-  assert.ok(html.includes(`content="${base}/${path==='/musica/'?'assets/dea/music-studio.webp':'og-dea-portada-20261123.jpg'}"`));assert.match(html,/<title>[^<]+<\/title>/);assert.match(html,/<h1[\s>]/);
+  assert.ok(html.includes(`content="${base}/${path==='/calculadora/'?'og-dea-premium-20261114.jpg':'og-dea-portada-20261123.jpg'}"`));assert.match(html,/<title>[^<]+<\/title>/);assert.match(html,/<h1[\s>]/);
   const blocks=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.ok(blocks.length);
   for(const block of blocks){const obj=JSON.parse(block[1]);assert.equal(obj['@context'],'https://schema.org');assert.ok(!block[1].includes('dea-habbo-es.vercel.app'));}
  }
  const v=JSON.parse(await read('vercel.json'));
- for(const slug of ['departamentos','normativa','founders','cafeteria','musica','calculadora','privacidad','cookies']){
+ for(const slug of ['founders','cafeteria','musica','privacidad','cookies']){
   assert.ok(v.headers.some(h=>h.source==='/'+slug+'/(.*)'&&h.headers.some(x=>x.key==='X-Robots-Tag'&&x.value==='noindex, follow')),slug);
  }
- for(const slug of ['agencia-habbo','rangos-habbo','unirse-a-dea','faq-dea'])assert.ok(!v.headers.some(h=>h.source==='/'+slug+'/(.*)'&&h.headers.some(x=>x.key==='X-Robots-Tag'&&/noindex/.test(x.value))),slug+' debe estar indexable');
+ for(const slug of ['agencia-habbo','rangos-habbo','unirse-a-dea','faq-dea','departamentos','normativa','calculadora'])assert.ok(!v.headers.some(h=>h.source==='/'+slug+'/(.*)'&&h.headers.some(x=>x.key==='X-Robots-Tag'&&/noindex/.test(x.value))),slug+' debe estar indexable');
  assert.ok((await read('robots.txt')).includes('Sitemap: '+base+'/sitemap.xml'));
 });
 test('La redirección conserva rutas y solo afecta al antiguo host público',async()=>{

@@ -72,24 +72,6 @@
       ]
     },
     {
-      "source": "/departamentos/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/normativa/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
       "source": "/founders/(.*)",
       "headers": [
         {
@@ -109,15 +91,6 @@
     },
     {
       "source": "/musica/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/calculadora/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

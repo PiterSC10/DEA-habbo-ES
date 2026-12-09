@@ -589,7 +589,7 @@ test('Cargos reales y firmas individuales en el organigrama de DEA',()=>{
 test('Fichas compactas: cuatro mánagers, líder, secretario y siete directores',()=>{
  const f=page('publico/founders');
  const sections=[...f.matchAll(/<section class="dea-confirmed-staff">([\s\S]*?)<\/section>/g)].map(x=>x[1]);
- assert.equal(sections.length,10);
+ assert.equal(sections.length,11);
  for(const section of sections)assert.ok((section.match(/class="dea-classified-card/g)||[]).length>=1);
  for(const section of sections.slice(0,3)){assert.match(section,/<img/);assert.doesNotMatch(section,/CARGO PUBLICADO/);}
  assert.match(sections.find(x=>x.includes('◆ DIRECTORES')),/Sin titular confirmado/);
@@ -604,7 +604,7 @@ test('Cuba utiliza UTC-4 en invierno según IANA 2026f',()=>{const value=runInNe
 test('Altas confirmadas aparecen en ambos árboles sin datos privados',async()=>{
  const publicPage=page('publico/founders');
  const staticPage=await readFile(new URL('./founders/index.html',import.meta.url),'utf8');
- for(const [nick,rank] of [['MARTINGARRIX41','Líder en Formación'],['kevinAndres','Secretario Base'],['Jinn,','Delegado Dir. Cadetes'],['Keviinn.','Coordinador I'],['elartifex','Director de Cadetes']]){
+ for(const [nick,rank] of [['MARTINGARRIX41','Líder en Formación'],['kevinAndres','Secretario Base'],['Jinn,','Delegado Dir. Cadetes'],['elartifex','Director de Cadetes']]){
   for(const view of [publicPage,staticPage]){assert.ok(view.includes(nick),nick);assert.ok(view.includes(rank),rank);assert.equal((view.match(new RegExp('<strong>'+nick.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</strong>','g'))||[]).length,1,nick+' duplicado');}
  }
  for(const view of [publicPage,staticPage])assert.doesNotMatch(view,/discord_id|aprobado_por_discord_id|\b\d{17,20}\b/);

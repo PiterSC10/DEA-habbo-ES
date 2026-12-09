@@ -6,7 +6,7 @@ const base='https://agenciaoficialdea.es';
 const read=p=>readFile(new URL(p,import.meta.url),'utf8');
 test('Todas las URL del sitemap tienen canónica, robots, imagen social y JSON-LD coherentes',async()=>{
  const xml=await read('sitemap.xml');const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,12);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/',base+'/departamentos/',base+'/normativa/',base+'/calculadora/',base+'/confidencial/',base+'/comandos-dea/',base+'/evento-lava/',base+'/actividad-dea/']);
+ assert.equal(urls.length,17);assert.deepEqual(urls,[base+'/',base+'/agencia-habbo/',base+'/rangos-habbo/',base+'/unirse-a-dea/',base+'/faq-dea/',base+'/departamentos/',base+'/normativa/',base+'/calculadora/',base+'/confidencial/',base+'/comandos-dea/',base+'/evento-lava/',base+'/actividad-dea/',base+'/universo-habbo/',base+'/habbo-principiantes/',base+'/seguridad-habbo/',base+'/coleccionismo-habbo/',base+'/agencias-habbo-guia/']);
  for(const url of urls){
   assert.equal(new URL(url).origin,base);assert.ok(!url.includes('#'));assert.ok(!/founder-|webapp|api\//.test(url));
   const path=new URL(url).pathname;const html=await read(path==='/'?'index.html':path.slice(1)+'index.html');

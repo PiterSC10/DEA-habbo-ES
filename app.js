@@ -21,24 +21,169 @@ const GROUPS=[
 // Organigrama público: cargo y firma personal de las capturas verificadas (noviembre 2026).
 // Los avatares se consultan por nick a Habbo: se actualizan cuando cambian allí (según caché).
 const DEA_PUBLIC_STAFF=Object.freeze([
- {"cat":"R10","rank":"Mánager de MKT","name":"Fr4nn_23","habbo":"Fr4nn_23"},
- {"cat":"R10","rank":"Mánager de PBL","name":"MAYERGRHG","habbo":"MAYERGRHG","signature":"MAY"},
- {"cat":"R10","rank":"Mánager en Formación","name":"Bibhi","habbo":"Bibhi","signature":"BIH"},
- {"cat":"R10","rank":"Mánager de RRHH","name":"aaitaanaa","habbo":"aaitaanaa","signature":"AVC"},
- {"cat":"R9","rank":"Líder en Formación","name":"MARTINGARRIX41","habbo":"MARTINGARRIX41","signature":"AAA"},
- {"cat":"R9","rank":"Líder en Formación","name":"Guauagatabig","habbo":"Guauagatabig","signature":"M26"},
- {"cat":"R8","rank":"Secretario Base","name":"kevinAndres","habbo":"kevinAndres","signature":"KVN"},
- {"cat":"R6","rank":"Director de Agentes","name":null},
- {"cat":"R6","rank":"Director de Cuerpo Élite","name":null},
- {"cat":"R6","rank":"Director de Logística","name":null},
- {"cat":"R6","rank":"Director de Base","name":null},
- {"cat":"R6","rank":"Director Advisor","name":null},
- {"cat":"R6","rank":"Jefe de Dirección","name":null},
- {"cat":"R4","rank":"Logística","name":null},
- {"cat":"R3","rank":"Cuerpo Élite","name":null},
- {"cat":"R2","rank":"Agentes","name":null},
- {"cat":"R1","rank":"Formación inicial","name":null},
+ {
+  "cat": "R10",
+  "rank": "Mánager de MKT",
+  "name": "Fr4nn_23",
+  "habbo": "Fr4nn_23"
+ },
+ {
+  "cat": "R10",
+  "rank": "Mánager de PBL",
+  "name": "MAYERGRHG",
+  "habbo": "MAYERGRHG",
+  "signature": "MAY"
+ },
+ {
+  "cat": "R10",
+  "rank": "Mánager en Formación",
+  "name": "Bibhi",
+  "habbo": "Bibhi",
+  "signature": "BIH"
+ },
+ {
+  "cat": "R10",
+  "rank": "Mánager de RRHH",
+  "name": "aaitaanaa",
+  "habbo": "aaitaanaa",
+  "signature": "AVC"
+ },
+ {
+  "cat": "R9",
+  "rank": "Líder en Formación",
+  "name": "MARTINGARRIX41",
+  "habbo": "MARTINGARRIX41",
+  "signature": "AAA"
+ },
+ {
+  "cat": "R9",
+  "rank": "Líder en Formación",
+  "name": "Guauagatabig",
+  "habbo": "Guauagatabig",
+  "signature": "M26"
+ },
+ {
+  "cat": "R8",
+  "rank": "Secretario Base",
+  "name": "kevinAndres",
+  "habbo": "kevinAndres",
+  "signature": "KVN"
+ },
+ {
+  "cat": "R7",
+  "rank": "Delegada · LS2",
+  "name": "Namelessinferno",
+  "habbo": "Namelessinferno",
+  "signature": "666"
+ },
+ {
+  "cat": "R7",
+  "rank": "Delegado Dir. Cadetes",
+  "name": "Jinn,",
+  "habbo": "Jinn,",
+  "signature": "JIN"
+ },
+ {
+  "cat": "R6",
+  "rank": "Director de Cadetes",
+  "name": "elartifex",
+  "habbo": "elartifex"
+ },
+ {
+  "cat": "R6",
+  "rank": "Director de Agentes",
+  "name": null
+ },
+ {
+  "cat": "R6",
+  "rank": "Director de Cuerpo Élite",
+  "name": null
+ },
+ {
+  "cat": "R6",
+  "rank": "Director de Logística",
+  "name": null
+ },
+ {
+  "cat": "R6",
+  "rank": "Director de Base",
+  "name": null
+ },
+ {
+  "cat": "R6",
+  "rank": "Director Advisor",
+  "name": null
+ },
+ {
+  "cat": "R6",
+  "rank": "Jefe de Dirección",
+  "name": null
+ },
+ {
+  "cat": "R5",
+  "rank": "Coordinador · LS2 · SB9",
+  "name": ":SWAGBOY:",
+  "habbo": ":SWAGBOY:"
+ },
+ {
+  "cat": "R5",
+  "rank": "Coordinador Base · LS2",
+  "name": "agustin993",
+  "habbo": "agustin993",
+  "signature": "BBR"
+ },
+ {
+  "cat": "R5",
+  "rank": "Coordinador base",
+  "name": "Ashleeeeyy",
+  "habbo": "Ashleeeeyy",
+  "signature": "ASH"
+ },
+ {
+  "cat": "R5",
+  "rank": "Coordinador Base",
+  "name": "xImSmaug",
+  "habbo": "xImSmaug",
+  "signature": "SMG"
+ },
+ {
+  "cat": "R5",
+  "rank": "Coordinador base",
+  "name": "Gardenia2023",
+  "habbo": "Gardenia2023",
+  "signature": "GAR"
+ },
+ {
+  "cat": "R4",
+  "rank": "Logística",
+  "name": null
+ },
+ {
+  "cat": "R3",
+  "rank": "Cuerpo Élite",
+  "name": null
+ },
+ {
+  "cat": "R2",
+  "rank": "Agentes",
+  "name": null
+ },
+ {
+  "cat": "R1",
+  "rank": "Formación inicial",
+  "name": null
+ },
+ {
+  "cat": "R7",
+  "rank": "Delegado Dir. Cadetes",
+  "name": "SebasDavid77",
+  "habbo": "SebasDavid77",
+  "signature": "XPE · 420"
+ }
 ]);
+const DEA_COMMUNITY=Object.freeze(["-Jzn","-KAISER-","-Yori.as25",":::Jose22::","!Junquera.","@Tijerina01","=s@ilor=","abischa_06","Ainara,","Alfred_09","And18_CJ","andreamercedez","andreitaa988","Army_Steam17","AuryonLux","Balion.c.u","BIGBURRITABACK","bigmary","camilocala","CannellethLu","carolin53634","Carrn.Albo","Celiar","chichi2406","chijuey84","Chocola","ClayDark22","D!orX","DamonGasai","Danisol28","Dinamy.","Dragunock","Eliu_12","elpollomartin","EmmaLaHeroína","Fabae","Fortuu","franmorenob","frederickgold","GachoXD","gatostiven","Gustv","Hermione_Potter","Hikaridz","huugooxx","idahu","Idenz","IISomozall","Jesss00","jhonsteven71","jiramperezz","Joandalis","JohnnGC11","JorgeMarcos","JuliánElCampeón","Kaneki210jr","kibaa654","Kurah","Lihii","LocoWilliams","LufytoOO","Maelii","Mantoj92","Margaretti666","MAX022","melito7779","Mery.poppins","MikadosRubio","Moisés98","MonsterCat..","nagonz922","NekoStreet","Nelimar26","nicoleRMN","Owner_OfThe_DEA","Park-Aika","princesaahh-01","Renzz","Roy15","RSD-86","RubiBlake","Sara.r","Saul,S","ser-5j7-9-6","Ser9-b29","ser90h-83","SoyCanarion","SR.Bastian","StabSurprise","Stevensson28","thomas007masev","Tiquicia06","tripitaverde96","ValentinaCA14","VictoriaYnFante","violetaa,","Viviana22C","Wollf18","Wondered-One","x_mila_x","xMika_","XxKimxX"]);
+function deaCommunity(){return '<section class="dea-confirmed-staff"><div class="dea-org-level"><span>COMUNIDAD DEA · '+DEA_COMMUNITY.length+' miembros</span></div><label>Buscar miembro <input type="search" placeholder="Nombre Habbo" oninput="this.closest(\'section\').querySelectorAll(\'[data-member]\').forEach(e=>e.hidden=!e.dataset.member.toLowerCase().includes(this.value.toLowerCase()))"></label><div class="dea-staff-grid">'+DEA_COMMUNITY.map(n=>'<article data-member="'+esc(n)+'" class="dea-classified-card dea-team-visible"><div class="dea-classified-art"><img loading="lazy" src="'+esc(deaAvatarUrl(n))+'" alt="Avatar de '+esc(n)+'"></div><strong>'+esc(n)+'</strong><small>Miembro DEA</small></article>').join('')+'</div></section>'}
+
 // Añadir aquí futuras fotografías aprobadas por Dirección, sin sobrescribir el archivo histórico.
 const DEA_ROOM_MOMENTS=[{image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3JG75h2Nju8XQikwbWBljGYXsX6/c0658006-7421-49e1-a297-94fad6e9f514.png",date:"2026-11-22",dateLabel:"22 de noviembre de 2026",title:"🥂 ¡UNA RONDA MÁS, QUE INVITA DEA!",copy:"Entre brindis, risas y compañeros… ¡en DEA siempre hay motivos para celebrar! 🍾",alt:"Miembros de Agencia Oficial DEA reunidos en la sala Habbo junto al trineo, brindando en una celebración"},{image:'https://d2ol7oe51mr4n9.cloudfront.net/user_3JG75h2Nju8XQikwbWBljGYXsX6/bb20f8c8-16a5-46b4-8a65-d4a900c9c1ad.png',date:'2026-11-22',dateLabel:'22 de noviembre de 2026',title:'🎅 ¡ALLÁ VAMOS, SANTA CLAUS! 🎄',copy:'¡Arrancamos con los regalos! 🎁 La Navidad ya ha llegado a DEA. ¡Que comience la magia navideña!',alt:'Sala de Agencia Oficial DEA decorada para Navidad, con árbol, regalos y trineo'},{image:'/assets/dea/momentos-after-party-20261116.webp',date:'2026-11-16',dateLabel:'16 de noviembre de 2026',title:'¡Aquí comenzó el after party! 🎉',copy:'Después del trabajo, seguimos haciendo comunidad. ¡Let’s go, DEA! 💙👑',alt:'Integrantes de DEA reunidos en la sala durante el after party'}];
 function deaStaffCard(x){
@@ -90,7 +235,7 @@ function head(k,title,desc){return `<div class="section-kicker">${k}</div><h1 cl
 function tile(icon,label,val,gold=false){return `<div class="tile${gold?' gold':''}">${I(icon,true)}<div class="value">${val}</div><div class="hint">${label}</div></div>`}
 function button(label,action,style='ghost'){return `<button class="btn ${style}" data-action="${action}">${label}</button>`}
 function deaAvatarUrl(name){if(name==='Mantoj92')return '/assets/dea/mantoj92-avatar.svg';return name==='XPE_34'?'./assets/dea/founder-xpe34.png':'https://www.habbo.es/habbo-imaging/avatarimage?user='+encodeURIComponent(name)+'&direction=2&head_direction=2&action=std&gesture=sml&size=l'}
-function founders(){const names=['lesslie.ar','10PEDRO','XPE_34'];const titles={'lesslie.ar':'Primera al mando · Jefa del Departamento de Comunicación','10PEDRO':'Coordinador de Tecnología Web','XPE_34':'Coordinador de Eventos'};const descriptions={'lesslie.ar':'Primera al mando de DEA · Dirección del Departamento de Comunicación','10PEDRO':'Desarrollo web · Sistemas digitales · Integraciones · Automatizaciones · Infraestructura tecnológica','XPE_34':'Organización de eventos · Gestión de placas y banderines · Configuración de Wired'};const signatures={'lesslie.ar':'LYS','10PEDRO':'10P','XPE_34':'XP3'};return `<section class="dea-founders-intro"><span>✦ ORGANIGRAMA DEA · MIEMBROS</span><h3>Los tres Founders de DEA</h3><p>Los tres son fundadores de DEA. Sus cargos actuales se indican en cada ficha. lesslie.ar es la primera al mando y jefa del Departamento de Comunicación.</p></section><div class="dea-org-level dea-org-level-founder"><span>♛ FOUNDERS · DIRECCIÓN</span><small>Dirección superior de DEA</small></div><div class="dea-founder-grid">${names.map(name=>`<article class="dea-founder-card${name==='lesslie.ar'?' dea-founder-coordinator':''}"><span class="dea-founder-rank">♛ FOUNDER</span><div class="dea-founder-art"><img src="${deaAvatarUrl(name)}" alt="Avatar de Habbo de ${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div><h4>${esc(name)}</h4><p>CEO${titles[name]?` · ${esc(titles[name])}`:''}</p>${descriptions[name]?`<small class="dea-founder-description">${esc(descriptions[name])}</small>`:''}${signatures[name]?`<span class="dea-staff-signature" aria-label="Firma personal">[${esc(signatures[name])}]</span>`:''}</article>`).join('')}</div><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ MÁNAGERS</span><small>Gestión y coordinación</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R10').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ LÍDERES</span><small>Administración</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R9').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ SECRETARIOS</span><small>Organización y administración</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R8').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ DELEGADOS</span><small>Delegación de departamentos</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R7').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ DIRECTORES</span><small>Dirección de departamentos</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R6').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ SUPERVISIÓN</span><small>Coordinación operativa</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R5').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ LOGÍSTICA</span><small>Organización de la sala</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R4').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ CUERPO ÉLITE</span><small>Formación de agentes</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R3').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ AGENTES</span><small>Atención en sala</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R2').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ FORMACIÓN INICIAL</span><small>Nuevos integrantes</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R1').map(deaStaffCard).join('')}</div></section>`}
+function founders(){const names=['lesslie.ar','10PEDRO','XPE_34'];const titles={'lesslie.ar':'Primera al mando · Jefa del Departamento de Comunicación','10PEDRO':'Coordinador de Tecnología Web','XPE_34':'Coordinador de Eventos'};const descriptions={'lesslie.ar':'Primera al mando de DEA · Dirección del Departamento de Comunicación','10PEDRO':'Desarrollo web · Sistemas digitales · Integraciones · Automatizaciones · Infraestructura tecnológica','XPE_34':'Organización de eventos · Gestión de placas y banderines · Configuración de Wired'};const signatures={'lesslie.ar':'LYS','10PEDRO':'10P','XPE_34':'XP3'};return `<section class="dea-founders-intro"><span>✦ ORGANIGRAMA DEA · MIEMBROS</span><h3>Los tres Founders de DEA</h3><p>Los tres son fundadores de DEA. Sus cargos actuales se indican en cada ficha. lesslie.ar es la primera al mando y jefa del Departamento de Comunicación.</p></section><div class="dea-org-level dea-org-level-founder"><span>♛ FOUNDERS · DIRECCIÓN</span><small>Dirección superior de DEA</small></div><div class="dea-founder-grid">${names.map(name=>`<article class="dea-founder-card${name==='lesslie.ar'?' dea-founder-coordinator':''}"><span class="dea-founder-rank">♛ FOUNDER</span><div class="dea-founder-art"><img src="${deaAvatarUrl(name)}" alt="Avatar de Habbo de ${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div><h4>${esc(name)}</h4><p>CEO${titles[name]?` · ${esc(titles[name])}`:''}</p>${descriptions[name]?`<small class="dea-founder-description">${esc(descriptions[name])}</small>`:''}${signatures[name]?`<span class="dea-staff-signature" aria-label="Firma personal">[${esc(signatures[name])}]</span>`:''}</article>`).join('')}</div><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ MÁNAGERS</span><small>Gestión y coordinación</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R10').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ LÍDERES</span><small>Administración</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R9').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ SECRETARIOS</span><small>Organización y administración</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R8').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ DELEGADOS</span><small>Delegación de departamentos</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R7').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ DIRECTORES</span><small>Dirección de departamentos</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R6').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ SUPERVISIÓN</span><small>Coordinación operativa</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R5').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ LOGÍSTICA</span><small>Organización de la sala</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R4').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ CUERPO ÉLITE</span><small>Formación de agentes</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R3').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ AGENTES</span><small>Atención en sala</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R2').map(deaStaffCard).join('')}</div></section><div class="dea-org-connector" aria-hidden="true"></div><section class="dea-confirmed-staff"><div class="dea-org-level dea-org-level-manager"><span>◆ FORMACIÓN INICIAL</span><small>Nuevos integrantes</small></div><div class="dea-staff-grid">${DEA_PUBLIC_STAFF.filter(x=>x.cat==='R1').map(deaStaffCard).join('')}</div></section>${deaCommunity()}`}
 const DEA_CHAT_COLORS=[{name:'Blanco',color:'#ffffff',bg:'#34485c'},{name:'Blanco',color:'#ffffff',bg:'#34485c'},{name:'Amarillo',color:'#facc15',bg:'#393522'},{name:'Verde',color:'#4ade80',bg:'#193d35'},{name:'Negro',color:'#111111',bg:'#dce4ea'},{name:'Azul',color:'#60a5fa',bg:'#193b61'},{name:'Rojo',color:'#fb7185',bg:'#482b3b'},{name:'Azul claro',color:'#7dd3fc',bg:'#164b62'},{name:'Rosa',color:'#ff8fc9',bg:'#4b2344'},{name:'Libre',color:'#f0d08b',bg:'#3d4250'}];
 function deaChatLabel(rank){const i=Number(String(rank).replace(/^R/,''))-1;const x=DEA_CHAT_COLORS[i];return x?'<span class="dea-chat-label" style="--chat-ink:'+x.color+';--chat-bg:'+x.bg+'">Chat '+esc(x.name)+'</span>':''}
 function groups(showEditor=false){return GROUPS.map(g=>{let r=ruleFor(g.id);return `<details class="rank-row" id="rank-${g.id}"><summary><div><strong>${g.id} · ${g.label}</strong>${deaChatLabel(g.id)}${g.id==='R9'?'<small class="dea-sales-note">VENTAS · 15 % comisión</small>':g.id==='R10'?'<small class="dea-sales-note">VENTAS · 30 % comisión</small>':''}<div><small>${esc(r.period)} · ${r.pay===null?'Nómina por definir':r.pay+' créditos'}${r.hours===null?'':' · '+r.hours+' h de presencia'}</small></div></div>${I('chevron')}</summary><div class="rank-inner"><div class="rank-pills">${g.ranks.length?g.ranks.map(x=>`<span>${esc(x)}</span>`).join(''):'<span>Rangos internos pendientes de definir</span>'}</div>${g.note?`<p class="dim">${esc(g.note)}</p>`:''}</div></details>`}).join('')}

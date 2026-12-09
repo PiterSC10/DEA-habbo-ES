@@ -7,7 +7,7 @@ for(const name of await readdir('.'))if(allow.has(name))await copyFile(name,join
 console.log(`Preparados ${allow.size} archivos web públicos. Backend Apps Script, datos privados y secretos fuera de dist/.`);
 
 // Publicar guías HTML con URLs reales para Google; no empaquetar paneles ni backend privado.
-const seoDirs=['universo-habbo','habbo-principiantes','seguridad-habbo','coleccionismo-habbo','agencias-habbo-guia','confidencial','comandos-dea','evento-lava','actividad-dea','publicidad','calculadora','faq-dea','musica','cafeteria','agencia-habbo','rangos-habbo','departamentos','unirse-a-dea','normativa','founders','privacidad','cookies'];
+const seoDirs=['horarios-habbo','formacion-dea','diccionario-habbo','creditos-habbo','universo-habbo','habbo-principiantes','seguridad-habbo','coleccionismo-habbo','agencias-habbo-guia','confidencial','comandos-dea','evento-lava','actividad-dea','publicidad','calculadora','faq-dea','musica','cafeteria','agencia-habbo','rangos-habbo','departamentos','unirse-a-dea','normativa','founders','privacidad','cookies'];
 for(const dir of seoDirs){
  await mkdir(join('dist',dir),{recursive:true});
  await copyFile(join(dir,'index.html'),join('dist',dir,'index.html'));

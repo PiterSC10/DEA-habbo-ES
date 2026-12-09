@@ -18,7 +18,7 @@
         }
         category.hidden = cards.every(card => card.hidden);
       }
-      count.textContent = words.length ? (visible ? `${visible} resultados` : 'Sin resultados. Prueba otro término.') : '';
+      count.textContent = words.length ? (visible ? `${visible} ${visible === 1 ? "resultado" : "resultados"}` : 'Sin resultados. Prueba otro término.') : '';
     };
     search.addEventListener('input', filter);
     document.querySelector('nav[aria-label="Categorías de Universo Habbo"]').addEventListener('click', event => {

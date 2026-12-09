@@ -504,7 +504,7 @@ test('SEO: portada de marca y páginas útiles indexables, resto de servicios pr
  assert.equal(verification.trim(),'google-site-verification: google8fa052a4ee6eb69c.html');
  for(const f of ['google8fa052a4ee6eb69c.html','sitemap.xml','seo-public.css'])assert.ok(build.includes("'"+f+"'"));
  assert.ok(cssSEO.includes('@media(max-width:640px)'));
- const indexed=['agencia-habbo','rangos-habbo','unirse-a-dea','faq-dea','departamentos','normativa','calculadora','confidencial','comandos-dea','evento-lava','actividad-dea','universo-habbo','habbo-principiantes','seguridad-habbo','coleccionismo-habbo','agencias-habbo-guia'];
+ const indexed=['agencia-habbo','rangos-habbo','unirse-a-dea','faq-dea','departamentos','normativa','calculadora','confidencial','comandos-dea','evento-lava','actividad-dea','universo-habbo','habbo-principiantes','seguridad-habbo','coleccionismo-habbo','agencias-habbo-guia','horarios-habbo','formacion-dea','diccionario-habbo','creditos-habbo'];
  assert.equal([...sitemap.matchAll(/<loc>/g)].length,1+indexed.length);
  for(const slug of ['agencia-habbo','rangos-habbo','departamentos','unirse-a-dea','normativa','founders','faq-dea']){
   const p=await readFile(new URL('./'+slug+'/index.html',import.meta.url),'utf8');

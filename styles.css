@@ -931,3 +931,9 @@ body.dea-moment-open{overflow:hidden}
 .dea-paper-lead .dea-confidencial-poster{display:block;width:min(100%,560px);height:auto;margin:0 auto 16px}
 
 .dea-entry-work{margin:8px 0 0 8px;align-self:flex-start}
+
+.dea-weekly-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:center}
+.dea-weekly-layout img{display:block;width:100%;height:auto;border-radius:12px}
+.dea-weekly-layout table{width:100%;min-width:0;border-collapse:collapse}
+.dea-weekly-layout :is(td,th,caption){text-align:left;padding:8px 5px;white-space:normal;border-bottom:1px solid #ffffff24}
+.dea-weekly-layout caption,.dea-weekly-layout td:last-child{color:#ffdc8c;font-weight:700}

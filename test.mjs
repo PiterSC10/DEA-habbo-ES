@@ -388,7 +388,7 @@ test('Catálogo de placas con precios, emblemas y vigencias',async()=>{
  }
  assert.doesNotMatch(h,/<h3>\[DEA\] (Hour Skip|Bonus Day)/);
  assert.match(h,/PLACAS DE BENEFICIO <b class="dea-menu-new">NEW<\/b>/);
- assert.match(h,/Guardapaga:[\s\S]*48 horas después de las 22:00/);
+ assert.match(h,/Guardapaga:[\s\S]*48 horas después del inicio de la paga/);
  assert.match(h,/como visitante, sin rango, sin trabajar/);
  assert.match(h,/No se realizan pagos desde esta web/);
  assert.doesNotMatch(h,/checkout/);
@@ -596,9 +596,9 @@ test('Fichas compactas: cuatro mánagers, líder, secretario y siete directores'
  assert.match(css,/\.dea-staff-signature/);
 });
 
-test('Nóminas públicas: una jornada, banderas y horarios por fecha, sin pagas extra',()=>{const view=page('publico/nominas');for(const value of ['22:00','miércoles','Argentina','Ciudad de México','Colombia','Ecuador','República Dominicana','Puerto Rico','Chile','Uruguay','Guardapaga','20 créditos','48 horas'])assert.ok(view.toLocaleLowerCase('es').includes(value.toLocaleLowerCase('es')),value);assert.doesNotMatch(view,/sábado|pagas? extra/i);assert.ok(page('publico').includes('#/publico/nominas'));});
+test('Nóminas públicas: una jornada, banderas y horarios por fecha, sin pagas extra',()=>{const view=page('publico/nominas');for(const value of ['17:00','miércoles','jueves','Brasil','Argentina','Ciudad de México','Colombia','Ecuador','República Dominicana','Puerto Rico','Chile','Uruguay','Guardapaga','20 créditos','48 horas'])assert.ok(view.toLocaleLowerCase('es').includes(value.toLocaleLowerCase('es')),value);assert.doesNotMatch(view,/sábado|pagas? extra/i);assert.ok(page('publico').includes('#/publico/nominas'));});
 
-test('Cuba utiliza UTC-4 en invierno según IANA 2026f',()=>{const value=runInNewContext(catalogs+";deaPayrollTimes('2026-11-04').find(x=>x.zone==='America/Havana').time",{});assert.equal(value,'17:00');});
+test('Cuba utiliza UTC-4 en invierno según IANA 2026f',()=>{const value=runInNewContext(catalogs+";deaPayrollTimes('2026-11-04').find(x=>x.zone==='America/Havana').time",{});assert.equal(value,'19:00');});
 
 
 test('Altas confirmadas aparecen en ambos árboles sin datos privados',async()=>{
@@ -637,11 +637,11 @@ test('Skin premium conserva secciones y publica imágenes ligeras sin accesos pr
 
 test('Modo público oculta también el acceso de ingreso en todos los apartados',()=>{for(const route of ['inicio','publico','publico/agencia','publico/founders','publico/jerarquia','publico/placas','publico/ingreso','vip','identificacion/alta']){const h=page(route,true,true,false);assert.doesNotMatch(h,/href="(?:\/)?#\/(?:publico\/ingreso|vip|unete|identificacion|ficha)/);assert.doesNotMatch(h,/ÚNETE A DEA|ACCESO VIP|discord-login-button/); /* La guía pública no habilita el registro privado. */}});
 
-test('Mapa de nóminas: 27 ciudades con banderas locales y equivalencias sin perder zonas',async()=>{
+test('Mapa de nóminas: 28 ciudades con banderas locales y equivalencias sin perder zonas',async()=>{
  const rows=runInNewContext(catalogs+";deaPayrollRows('2026-11-18')",{});
- assert.equal(rows.length,27);assert.equal(rows.find(r=>r.zone==='Europe/Madrid').time,'22:00');
+ assert.equal(rows.length,28);assert.equal(rows.find(r=>r.zone==='Europe/Madrid').time,'00:00');
  const html=runInNewContext(catalogs+";deaPayrollScheduleHtml(null,'2026-11-18')",{});
- assert.equal((html.match(/class="pay-map-pin"/g)||[]).length,27);
+ assert.equal((html.match(/class="pay-map-pin"/g)||[]).length,28);
  assert.equal((html.match(/class="pay-time-card"/g)||[]).length,new Set(rows.map(r=>r.time+'|'+r.date)).size);
  for(const r of rows){assert.ok(r.px>=0&&r.px<=100&&r.py>=0&&r.py<=100);await access(new URL('./assets/dea/payroll/'+r.code+'.webp',import.meta.url));assert.ok(html.includes(r.city));}
  assert.doesNotMatch(html,/<table/);assert.match(html,/data-payroll-day=/);assert.match(html,/role="status" aria-live="polite"/);
@@ -649,7 +649,7 @@ test('Mapa de nóminas: 27 ciudades con banderas locales y equivalencias sin per
 test('Horarios visuales: cada jornada usa su propia fecha, incluidos cambios estacionales',()=>{
  for(const day of ['2026-11-18','2026-11-21','2027-03-27','2027-03-31']){
   const rows=runInNewContext(catalogs+`;deaPayrollRows('${day}')`,{});
-  const madrid=rows.find(r=>r.zone==='Europe/Madrid');assert.equal(madrid.time,'22:00');
+  const madrid=rows.find(r=>r.zone==='Europe/Madrid');assert.equal(madrid.time,day==='2027-03-31'?'01:00':'00:00');
   const html=runInNewContext(catalogs+`;deaPayrollScheduleHtml(null,'${day}')`,{});assert.ok(html.includes(`data-payroll-date="${day}"`));
   for(const r of rows)assert.ok(html.includes(r.time));
  }
@@ -745,4 +745,21 @@ test('Expediente 011 DEA Confidencial: actividad de tarde, 17 usuarios y flyer c
  const css=await readFile(new URL('./premium.css',import.meta.url),'utf8');
  assert.match(css,/\.dea-afternoon-news \.dea-afternoon-flyer\{[^}]*max-width:800px/);
  assert.match(css,/\.dea-afternoon-news \.dea-classified-sheet\{[^}]*transform:none/);
+});
+
+test('Paga de los miércoles en América y madrugada del jueves en Madrid',()=>{
+ const api=runInNewContext(catalogs+';({rows:deaPayrollRows,next:deaPayrollNext,html:deaPayrollScheduleHtml})',{});
+ const rows=api.rows('2026-12-16');
+ for(const [hour,codes] of Object.entries({17:'mx gt sv hn ni cr',18:'pa co pe ec',19:'ve bo do pr',20:'cl ar uy py br'})){
+  for(const code of codes.split(' ')){
+   const r=rows.find(row=>row.code===code);
+   assert.equal(r.time,hour+':00',code);
+   assert.equal(r.date,'miércoles');
+  }
+ }
+ assert.equal(rows[0].date,'jueves');
+ assert.equal(api.next(3,new Date('2026-12-16T23:59:59Z')),'2026-12-16');
+ assert.equal(api.next(3,new Date('2026-12-17T00:00:00Z')),'2026-12-23');
+ assert.match(api.html(null,'2026-12-16'),/jueves, 17 de diciembre de 00:00 a 01:00/);
+ assert.match(api.html(null,'2027-03-31'),/jueves, 1 de abril de 01:00 a 02:00/);
 });

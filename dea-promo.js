@@ -43,7 +43,7 @@
 </div></div>`;
   if (Date.now() < Date.parse('2026-12-24T00:00:00+01:00')) {
    card.querySelector('.dea-promo-body').insertAdjacentHTML?.('afterbegin',
-    '<a class="btn gold" href="#/publico/nominas">Nueva paga semanal · Miércoles 22:00 · Ver horas y créditos</a>');
+    '<a class="btn gold" href="#/publico/nominas">Nueva paga semanal · Miércoles 17:00 (CDMX) · Ver horas y créditos</a>');
   }
   card.querySelector('.dea-promo-close').addEventListener('click',close);
   card.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});

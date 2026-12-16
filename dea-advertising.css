@@ -117,8 +117,12 @@
 
 /* Banner de PinguColor: espacio propio, sin reemplazar los anuncios contratables. */
 .dea-ad-main-stack { min-width: 0; width: 100%; }
-.dea-pingucolor-banner { display: block; box-sizing: border-box; width: min(100% - 24px, 970px); margin: 18px auto; border-radius: 15px; overflow: hidden; box-shadow: 0 12px 30px #03091377; text-decoration: none; transition: box-shadow .2s ease; }
+.dea-pingucolor-banner { display: block; box-sizing: border-box; width: min(100% - 24px, 840px); margin: 14px auto; position: relative; border-radius: 15px; overflow: hidden; box-shadow: 0 12px 30px #03091377; text-decoration: none; transition: box-shadow .2s ease; }
 .dea-pingucolor-banner img { display: block; width: 100%; height: auto; border: 0; }
 .dea-pingucolor-banner:hover { box-shadow: 0 0 0 2px #e9c779, 0 12px 30px #03091377; }
 .dea-pingucolor-banner:focus-visible { outline: 3px solid #ffdfa0; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .dea-pingucolor-banner { transition: none; } }
+
+.dea-pingucolor-banner--interior { max-width: 650px; }
+.dea-pingucolor-label { position: absolute; bottom: 8px; left: 8px; z-index: 1; padding: 4px 8px; border-radius: 5px; background: #081427e8; color: #fff3d4; font: 800 10px/1.1 system-ui, sans-serif; letter-spacing: .06em; pointer-events: none; }
+@media (max-width: 480px) { .dea-pingucolor-label { bottom: 4px; left: 4px; padding: 3px 5px; font-size: 8px; } }

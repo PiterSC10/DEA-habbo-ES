@@ -114,3 +114,11 @@
 .dea-ad-form :is(input:not([type=checkbox]), select, textarea) { box-sizing: border-box; width: 100%; padding: 9px; border: 1px solid #8a795c; border-radius: 6px; background: #12233b; color: #fff; font: inherit; }
 .dea-ad-form a, .dea-ad-page-footer a { color: var(--ad-gold); }
 .dea-ad-page-footer { border-top: 1px solid #5b6271; }
+
+/* Banner de PinguColor: espacio propio, sin reemplazar los anuncios contratables. */
+.dea-ad-main-stack { min-width: 0; width: 100%; }
+.dea-pingucolor-banner { display: block; box-sizing: border-box; width: min(100% - 24px, 970px); margin: 18px auto; border-radius: 15px; overflow: hidden; box-shadow: 0 12px 30px #03091377; text-decoration: none; transition: box-shadow .2s ease; }
+.dea-pingucolor-banner img { display: block; width: 100%; height: auto; border: 0; }
+.dea-pingucolor-banner:hover { box-shadow: 0 0 0 2px #e9c779, 0 12px 30px #03091377; }
+.dea-pingucolor-banner:focus-visible { outline: 3px solid #ffdfa0; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .dea-pingucolor-banner { transition: none; } }
